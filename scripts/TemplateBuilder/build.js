@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 const fs = require("fs");
+const path = require("path");
 
-const jsonData = JSON.parse(fs.readFileSync("data.json", "utf8"));
+const readJsonData = () => JSON.parse(fs.readFileSync(path.join(__dirname, "data.json"), "utf8"));
 
 const getIconHtml = (icon, language) => {
   switch (icon) {
@@ -83,19 +84,27 @@ const generateMenuHtml = (jsonData, language) => {
   return jsonData.sections.map((section) => generateSectionHtml(section, language, ++sectionCount)).join("");
 };
 
-const generateHtmlFiles = (jsonData) => {
-  const languages = jsonData.languages.map((lang) => lang.name);
-  languages.forEach((language) => {
-    let template = fs.readFileSync(`template_${language}.html`, "utf8");
+const menuOutputPath = (outDir, language) =>
+  language === "PL" ? path.join(outDir, "menu.html") : path.join(outDir, language.toLowerCase(), "menu.html");
 
-    const menuHtml = generateMenuHtml(jsonData, language);
-    const outputHtml = template.replace("{{menu}}", menuHtml);
-
-    const outputPath = language === "PL" ? `../../src/menu.html` : `../../src/${language}/menu.html`;
+/** Generuje menu.html, en/menu.html, it/menu.html do outDir. Zwraca listę zapisanych plików. */
+const buildMenuPages = (outDir) => {
+  const jsonData = readJsonData();
+  return jsonData.languages.map((lang) => {
+    const language = lang.name;
+    const template = fs.readFileSync(path.join(__dirname, `template_${language}.html`), "utf8");
+    const outputHtml = template.replace("{{menu}}", () => generateMenuHtml(jsonData, language));
+    const outputPath = menuOutputPath(outDir, language);
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
     fs.writeFileSync(outputPath, outputHtml, "utf8");
-
-    console.log(`✅ HTML file generated: menu_${language}.html`);
+    return outputPath;
   });
 };
 
-generateHtmlFiles(jsonData);
+module.exports = { buildMenuPages };
+
+if (require.main === module) {
+  const outDir = path.join(__dirname, "..", "..", "dist");
+  buildMenuPages(outDir).forEach((file) => console.log(`Wygenerowano: ${file}`));
+  console.log("Uwaga: właściwą drogą budowania strony jest `npm run build`.");
+}
