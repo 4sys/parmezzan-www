@@ -113,7 +113,8 @@ async function convertGallery({ src = defaultSrc(), force = false } = {}) {
   // Start od poprzednich wpisów (dla nazw nadal w galerii), żeby błąd w połowie nie gubił nieprzetworzonych.
   const nextLock = Object.fromEntries(Object.entries(prevLock).filter(([name]) => names.has(name)));
   const prevCache = readUploadsCache();
-  const nextCache = {};
+  // Jak przy locku: błąd w połowie listy nie gubi wpisów zdjęć jeszcze nieprzetworzonych.
+  const nextCache = Object.fromEntries(Object.entries(prevCache).filter(([name]) => names.has(name)));
   const converted = [];
   const skipped = [];
 
@@ -163,7 +164,7 @@ async function convertGallery({ src = defaultSrc(), force = false } = {}) {
     // Zapisz lock także po błędzie, żeby kolejny przebieg nie konwertował od nowa już gotowych zdjęć.
     // Pozycje 'upload' nie trafiają do locka (commitowanego) — tylko do lokalnej pamięci podręcznej.
     fs.writeFileSync(UPLOADS_CACHE, JSON.stringify(nextCache, null, 2) + "\n");
-    writeLock(Object.fromEntries(items.filter((i) => nextLock[i.name]).map((i) => [i.name, nextLock[i.name]])));
+    writeLock(Object.fromEntries(items.filter((i) => i.kind === "source" && nextLock[i.name]).map((i) => [i.name, nextLock[i.name]])));
   }
 
   const removed = pruneStale(names);

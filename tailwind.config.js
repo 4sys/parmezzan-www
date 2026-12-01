@@ -3,6 +3,8 @@ module.exports = {
   content: ["./src/**/*.{html,js}",
     'node_modules/preline/dist/*.js',
   ],
+  // Klasy kadru galerii generowane przez scripts/images/render-gallery.js (mobilePosition).
+  safelist: ['bg-left', 'bg-center', 'bg-right', 'md:bg-center'],
   theme: {
     extend: {
       colors: {

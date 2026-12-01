@@ -19,7 +19,9 @@ function warn(text) {
 
 function prepareDist(root) {
   const dist = path.join(root, "dist");
-  if (path.basename(dist) !== "dist" || !path.isAbsolute(dist)) throw new Error("Niebezpieczna ścieżka dist.");
+  if (!path.isAbsolute(root) || !fs.existsSync(path.join(root, "package.json"))) {
+    throw new Error("Niebezpieczna ścieżka dist (root musi być katalogiem projektu z package.json).");
+  }
   fs.rmSync(dist, { recursive: true, force: true });
   fs.mkdirSync(dist, { recursive: true });
   return dist;

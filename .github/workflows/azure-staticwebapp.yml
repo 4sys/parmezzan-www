@@ -11,7 +11,8 @@ on:
 
 # Kolejne wdrożenia tej samej gałęzi/PR czekają na poprzednie (starszy deploy nie nadpisze nowszego).
 concurrency:
-  group: swa-${{ github.ref }}
+  # PR (także zamknięcie) i produkcja w osobnych grupach — sprzątanie podglądu nie wyprze wdrożenia produkcji.
+  group: swa-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
   cancel-in-progress: false
 
 jobs:
