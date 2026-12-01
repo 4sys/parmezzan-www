@@ -8,15 +8,30 @@ cd scripts/TemplateBuilder && node build.js
 
 Skrypt utworzy menu w wersji polskiej, angielskiej i włoskiej.
 
-## Jak przekonwertować zdjęcia
+## Zdjęcia galerii (sekcja ze slajdami pod filmem)
 
-Otwórz Terminal i wykonaj:
+Lista zdjęć jest w `scripts/images/gallery.json` (nazwa pliku wynikowego, plik źródłowy, opisy `alt` PL/IT/EN, opcjonalnie `mobilePosition`: `left`/`center`/`right`). Z niej generowane są pliki WebP i HTML galerii w `src/index.html`, `src/en/index.html` i `src/it/index.html` (między znacznikami `<!-- gallery:start -->` i `<!-- gallery:end -->` — nie edytuj ich ręcznie).
+
+Wymagany Node (macOS/Windows/Linux) i `npm install` (biblioteka `sharp`). Oryginały (JPG) trzymamy poza repozytorium; katalog wskaż parametrem `--src`, zmienną `IMAGES_SRC` albo skopiuj je do `src/assets/resources/gallery` (ten katalog jest w `.gitignore`):
 
 ```bash
-cd scripts && .\image-convert.ps1
+npm run images -- --src "/ścieżka/do/zdjęć"
 ```
 
-Skrypt przekonwertuje pliki w folderze `assets/resources/convert` .jpg na .webp
+Co robi skrypt:
+
+- stosuje obrót wg EXIF, konwertuje do sRGB i usuwa wszystkie metadane (EXIF, w tym GPS, XMP, IPTC, profil ICC),
+- zapisuje trzy warianty WebP (jakość 78, bez powiększania): `src/assets/images/sm/` (1280 px), `lg/` (1600 px), `xl/` (2048 px) jako `<name>.webp`,
+- jest idempotentny: przetwarza tylko nowe/zmienione źródła (skrót SHA-256 + ustawienia w `scripts/images/gallery.lock.json`, który commitujemy); przy braku źródła, a aktualnych plikach wynikowych, pomija zdjęcie; `--force` wymusza ponowną konwersję,
+- usuwa z `sm/lg/xl` pliki `gallery-*.webp`, których nie ma już w `gallery.json`,
+- odświeża HTML galerii (osobno: `npm run images:html`; `node scripts/images/render-gallery.js --check` tylko sprawdza, czy HTML jest aktualny).
+
+Dodanie/podmiana zdjęcia: dopisz pozycję w `gallery.json` (unikalna `name`, np. `gallery-06`, trzy opisy `alt`), wrzuć plik do katalogu źródłowego i uruchom `npm run images`. Kolejność slajdów = kolejność w pliku; ostatni slajd ma na dole falę dekoracyjną.
+
+Uwagi:
+
+- Slajdy to tła CSS (`background-size: cover`) na pełnym ekranie o stałej wysokości (`h-svh`), więc nie powodują przesunięć układu; opis `alt` trafia do `aria-label` z `role="img"`.
+- Zdjęcia są poziome 3:2; wariant `sm` ma 1280 px szerokości, bo na telefonie tło jest skalowane do wysokości ekranu.
 
 
 ## Jak podmienić film w sekcji hero

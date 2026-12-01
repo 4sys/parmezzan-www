@@ -1,0 +1,114 @@
+{
+  "items": {
+    "gallery-01": {
+      "source": "DSC00523.jpg",
+      "sourceSha256": "7442f11229e993d0f687ae43e6ce4e52987d1b3e525e32f2be4feaa04ee072cb",
+      "settings": "{\"VARIANTS\":{\"sm\":1280,\"lg\":1600,\"xl\":2048},\"QUALITY\":78,\"format\":\"webp\",\"v\":1}",
+      "outputs": {
+        "sm": {
+          "width": 1280,
+          "height": 853,
+          "bytes": 83826
+        },
+        "lg": {
+          "width": 1600,
+          "height": 1066,
+          "bytes": 117834
+        },
+        "xl": {
+          "width": 2048,
+          "height": 1365,
+          "bytes": 175602
+        }
+      }
+    },
+    "gallery-02": {
+      "source": "DSC02293.jpg",
+      "sourceSha256": "27701a204a4d87a36d3ffc669211abb2dd7063fbdcf60acdf37ca55bec9d7e53",
+      "settings": "{\"VARIANTS\":{\"sm\":1280,\"lg\":1600,\"xl\":2048},\"QUALITY\":78,\"format\":\"webp\",\"v\":1}",
+      "outputs": {
+        "sm": {
+          "width": 1280,
+          "height": 853,
+          "bytes": 79124
+        },
+        "lg": {
+          "width": 1600,
+          "height": 1066,
+          "bytes": 109954
+        },
+        "xl": {
+          "width": 2048,
+          "height": 1365,
+          "bytes": 165722
+        }
+      }
+    },
+    "gallery-03": {
+      "source": "DSC08831.jpg",
+      "sourceSha256": "60d5361c39b1b2f5e570e0881068f0c02021e156f9e566ab2e777586e56721d0",
+      "settings": "{\"VARIANTS\":{\"sm\":1280,\"lg\":1600,\"xl\":2048},\"QUALITY\":78,\"format\":\"webp\",\"v\":1}",
+      "outputs": {
+        "sm": {
+          "width": 1280,
+          "height": 853,
+          "bytes": 116018
+        },
+        "lg": {
+          "width": 1600,
+          "height": 1066,
+          "bytes": 160156
+        },
+        "xl": {
+          "width": 2048,
+          "height": 1365,
+          "bytes": 233536
+        }
+      }
+    },
+    "gallery-04": {
+      "source": "DSC02524.jpg",
+      "sourceSha256": "9eb6a72b807286794b2ff6d9ac2b0f8d02230812926c7c31ee7ebbe32fae7856",
+      "settings": "{\"VARIANTS\":{\"sm\":1280,\"lg\":1600,\"xl\":2048},\"QUALITY\":78,\"format\":\"webp\",\"v\":1}",
+      "outputs": {
+        "sm": {
+          "width": 1280,
+          "height": 853,
+          "bytes": 166222
+        },
+        "lg": {
+          "width": 1600,
+          "height": 1066,
+          "bytes": 227424
+        },
+        "xl": {
+          "width": 2048,
+          "height": 1365,
+          "bytes": 336638
+        }
+      }
+    },
+    "gallery-05": {
+      "source": "DSC09678.jpg",
+      "sourceSha256": "5f3be2b5a139a845f56dbbd300f79925652c36d37e2487baec2fbb23471474f2",
+      "settings": "{\"VARIANTS\":{\"sm\":1280,\"lg\":1600,\"xl\":2048},\"QUALITY\":78,\"format\":\"webp\",\"v\":1}",
+      "outputs": {
+        "sm": {
+          "width": 1280,
+          "height": 853,
+          "bytes": 243908
+        },
+        "lg": {
+          "width": 1600,
+          "height": 1066,
+          "bytes": 360154
+        },
+        "xl": {
+          "width": 2048,
+          "height": 1365,
+          "bytes": 556048
+        }
+      }
+    }
+  }
+}
