@@ -24,14 +24,14 @@ test("/admin* pierwszy, potem /api/*", () => {
 
 test("menu website: brak tras menu", () => {
   assert.deepStrictEqual(routes({ siteEnabled: true, menuMode: "website" }), [
-    "/admin*", "/api/*", "/maintenance.html", "/index.html",
+    "/admin*", "/api/*", "/maintenance", "/maintenance.html", "/index.html",
   ]);
 });
 
 test("menu hidden: przekierowania do stron głównych", () => {
   const r = buildSwaConfig({ siteEnabled: true, menuMode: "hidden" }).routes;
   const find = (p) => r.find((x) => x.route === p);
-  assert.strictEqual(r.length, 10);
+  assert.strictEqual(r.length, 11);
   assert.strictEqual(find("/menu").redirect, "/");
   assert.strictEqual(find("/en/menu.html").redirect, "/en/");
   assert.strictEqual(find("/it/menu").redirect, "/it/");
@@ -40,7 +40,7 @@ test("menu hidden: przekierowania do stron głównych", () => {
 
 test("menu pdf: sześć tras na pdfUrl", () => {
   const r = buildSwaConfig({ siteEnabled: true, menuMode: "pdf", pdfUrl: "/assets/menu/a.pdf" }).routes;
-  const menu = r.filter((x) => /menu/.test(x.route) && x.route !== "/maintenance.html");
+  const menu = r.filter((x) => /menu/.test(x.route) && !/maintenance/.test(x.route));
   assert.strictEqual(menu.length, 6);
   assert.ok(menu.every((x) => x.redirect === "/assets/menu/a.pdf" && x.statusCode === 302));
   assert.throws(() => buildSwaConfig({ siteEnabled: true, menuMode: "pdf" }), /PDF/);
@@ -49,9 +49,16 @@ test("menu pdf: sześć tras na pdfUrl", () => {
 test("siteEnabled=false: kolejność i catch-all na końcu", () => {
   const c = buildSwaConfig({ siteEnabled: false, menuMode: "hidden" });
   assert.deepStrictEqual(c.routes.map((r) => r.route), [
-    "/admin*", "/api/*", "/assets/*", "/css/*", "/robots.txt", "/maintenance.html", "/*",
+    "/admin*", "/api/*", "/assets/*", "/css/*", "/robots.txt", "/maintenance", "/maintenance.html", "/*",
   ]);
   const last = c.routes[c.routes.length - 1];
-  assert.deepStrictEqual(last, { route: "/*", redirect: "/maintenance.html", statusCode: 302 });
+  assert.deepStrictEqual(last, { route: "/*", redirect: "/maintenance", statusCode: 302 });
   assert.strictEqual(c.routes[5].headers["Cache-Control"], "no-store");
+});
+
+test("404 przy wyłączonej stronie pokazuje stronę prac technicznych, nie stronę główną", () => {
+  const off = buildSwaConfig({ siteEnabled: false, menuMode: "hidden", pdfUrl: null });
+  assert.strictEqual(off.responseOverrides["404"].rewrite, "/maintenance.html");
+  const on = buildSwaConfig({ siteEnabled: true, menuMode: "hidden", pdfUrl: null });
+  assert.strictEqual(on.responseOverrides["404"].rewrite, "/index.html");
 });

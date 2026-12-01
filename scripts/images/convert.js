@@ -68,7 +68,7 @@ function pruneStale(names) {
     const dir = path.join(IMAGES_DIR, variant);
     if (!fs.existsSync(dir)) continue;
     for (const file of fs.readdirSync(dir)) {
-      if (/^gallery-[a-z0-9-]*\.webp$/.test(file) && !names.has(file.slice(0, -5))) {
+      if (/^(gallery|u)-[a-z0-9-]*\.webp$/.test(file) && !names.has(file.slice(0, -5))) {
         fs.unlinkSync(path.join(dir, file));
         console.log(`  usunięto nieużywany plik: ${variant}/${file}`);
         removed++;
@@ -85,9 +85,25 @@ function uploadFile(item) {
   return file;
 }
 
-const uploadUpToDate = (item, srcFile) => {
-  const srcTime = fs.statSync(srcFile).mtimeMs;
-  return Object.keys(VARIANTS).every((v) => fs.existsSync(outPath(v, item.name)) && fs.statSync(outPath(v, item.name)).mtimeMs >= srcTime);
+// Pamięć podręczna konwersji zdjęć z panelu (poza gitem): nazwa -> { image, sourceSha256, settings }.
+// W CI jej nie ma, więc zdjęcia z panelu są zawsze konwertowane od nowa.
+const UPLOADS_CACHE = path.join(__dirname, ".uploads-cache.json");
+
+function readUploadsCache() {
+  try {
+    const data = JSON.parse(fs.readFileSync(UPLOADS_CACHE, "utf8"));
+    return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+const uploadStamp = (item, srcFile) => ({ image: item.image, sourceSha256: sha256(srcFile), settings: SETTINGS });
+
+const uploadUpToDate = (item, stamp, cache) => {
+  const prev = cache[item.name];
+  return Boolean(prev) && prev.image === stamp.image && prev.sourceSha256 === stamp.sourceSha256 &&
+    prev.settings === stamp.settings && outputsExist(item.name);
 };
 
 async function convertGallery({ src = defaultSrc(), force = false } = {}) {
@@ -96,6 +112,8 @@ async function convertGallery({ src = defaultSrc(), force = false } = {}) {
   const names = new Set(items.map((i) => i.name));
   // Start od poprzednich wpisów (dla nazw nadal w galerii), żeby błąd w połowie nie gubił nieprzetworzonych.
   const nextLock = Object.fromEntries(Object.entries(prevLock).filter(([name]) => names.has(name)));
+  const prevCache = readUploadsCache();
+  const nextCache = {};
   const converted = [];
   const skipped = [];
 
@@ -104,12 +122,15 @@ async function convertGallery({ src = defaultSrc(), force = false } = {}) {
       if (item.kind === "upload") {
         const srcFile = uploadFile(item);
         if (!fs.existsSync(srcFile)) throw new Error(`Brak pliku zdjęcia ${srcFile} (pole 'image': ${item.image})`);
-        if (!force && uploadUpToDate(item, srcFile)) {
+        const stamp = uploadStamp(item, srcFile);
+        if (!force && uploadUpToDate(item, stamp, prevCache)) {
+          nextCache[item.name] = stamp;
           skipped.push(item.name);
           console.log(`= ${item.name}: bez zmian`);
           continue;
         }
         await convertOne(item, srcFile, null);
+        nextCache[item.name] = stamp;
         converted.push(item.name);
         console.log(`+ ${item.name} <- ${item.image}`);
         continue;
@@ -140,7 +161,8 @@ async function convertGallery({ src = defaultSrc(), force = false } = {}) {
     }
   } finally {
     // Zapisz lock także po błędzie, żeby kolejny przebieg nie konwertował od nowa już gotowych zdjęć.
-    // Pozycje 'upload' nie trafiają do locka (decyduje mtime).
+    // Pozycje 'upload' nie trafiają do locka (commitowanego) — tylko do lokalnej pamięci podręcznej.
+    fs.writeFileSync(UPLOADS_CACHE, JSON.stringify(nextCache, null, 2) + "\n");
     writeLock(Object.fromEntries(items.filter((i) => nextLock[i.name]).map((i) => [i.name, nextLock[i.name]])));
   }
 

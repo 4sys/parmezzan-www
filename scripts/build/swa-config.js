@@ -41,18 +41,24 @@ function baseRoutes() {
   ];
 }
 
+const MAINTENANCE_HEADERS = Object.freeze({ "X-Robots-Tag": "noindex", "Cache-Control": "no-store" });
+
 function maintenanceRoutes() {
   return [
     { route: "/assets/*" },
     { route: "/css/*" },
     { route: "/robots.txt" },
-    { route: "/maintenance.html", headers: { "X-Robots-Tag": "noindex", "Cache-Control": "no-store" } },
-    { route: "/*", redirect: "/maintenance.html", statusCode: 302 },
+    // trailingSlash "auto" przekierowuje /maintenance.html -> /maintenance, więc wyjątek obejmuje
+    // obie postacie, a cel przekierowania to postać kanoniczna (bez pętli przekierowań).
+    { route: "/maintenance", headers: MAINTENANCE_HEADERS },
+    { route: "/maintenance.html", headers: MAINTENANCE_HEADERS },
+    { route: "/*", redirect: "/maintenance", statusCode: 302 },
   ];
 }
 
 function liveRoutes(menuMode, pdfUrl) {
   const routes = [
+    { route: "/maintenance", redirect: "/", statusCode: 302 },
     { route: "/maintenance.html", redirect: "/", statusCode: 302 },
     { route: "/index.html", redirect: "/", statusCode: 301 },
   ];
@@ -72,7 +78,8 @@ function buildSwaConfig({ siteEnabled, menuMode, pdfUrl }) {
   }
   return {
     trailingSlash: "auto",
-    responseOverrides: { 404: { rewrite: "/index.html", statusCode: 404 } },
+    // Przy wyłączonej stronie brakujący plik pod wyjątkami (/assets/*, /admin* …) nie może pokazać strony głównej.
+    responseOverrides: { 404: { rewrite: siteEnabled ? "/index.html" : "/maintenance.html", statusCode: 404 } },
     platform: { apiRuntime: "node:22" },
     globalHeaders: { ...GLOBAL_HEADERS },
     routes: baseRoutes().concat(siteEnabled ? liveRoutes(menuMode, pdfUrl) : maintenanceRoutes()),

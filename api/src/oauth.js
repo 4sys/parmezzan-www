@@ -37,7 +37,7 @@ function parseOrigin(value, label) {
   } catch {
     throw new OAuthError('CONFIG_INVALID', `Niepoprawny adres w ${label}.`, 500);
   }
-  if (url.protocol !== 'https:' && url.hostname !== 'localhost') {
+  if (url.protocol !== 'https:') {
     throw new OAuthError('CONFIG_INVALID', `${label} musi używać https.`, 500);
   }
   return url.origin;

@@ -20,7 +20,7 @@ function checkMessage(value, lang) {
   if (value.length > MAX_MESSAGE) {
     throw new Error(`Ustawienie "${name}" jest za długie (max ${MAX_MESSAGE} znaków, jest ${value.length}).`);
   }
-  if (/[\u0000-\u0009\u000b-\u001f\u007f]/.test(value)) {
+  if (/[\u0000-\u0008\u000b-\u001f\u007f]/.test(value)) {
     throw new Error(`Ustawienie "${name}" zawiera niedozwolone znaki sterujące.`);
   }
 }
@@ -44,7 +44,11 @@ function validateSettings(raw) {
   if (msg === null || typeof msg !== "object") {
     throw new Error('Brak ustawienia "maintenanceMessage" (wymagane pl, it, en).');
   }
-  LANGS.forEach((l) => checkMessage(msg[l], l));
+  // CMS/edytory mogą zapisać CRLF — normalizujemy do LF przed walidacją.
+  const message = Object.fromEntries(
+    LANGS.map((l) => [l, typeof msg[l] === "string" ? msg[l].replace(/\r\n?/g, "\n") : msg[l]])
+  );
+  LANGS.forEach((l) => checkMessage(message[l], l));
   if (!MENU_MODES.includes(raw.menuMode)) {
     throw new Error(`Ustawienie "menuMode" musi mieć jedną z wartości: ${MENU_MODES.join(", ")}.`);
   }
@@ -52,7 +56,7 @@ function validateSettings(raw) {
   checkMenuPdf(menuPdf);
   return Object.freeze({
     siteEnabled: raw.siteEnabled,
-    maintenanceMessage: Object.freeze({ pl: msg.pl, it: msg.it, en: msg.en }),
+    maintenanceMessage: Object.freeze({ pl: message.pl, it: message.it, en: message.en }),
     menuMode: raw.menuMode,
     menuPdf,
     showOpeningHours,

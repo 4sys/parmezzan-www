@@ -191,3 +191,7 @@ test('callback: ALLOWED_ORIGINS trafia do listy zaufanych', async () => {
 test('scriptJson: neutralizuje znaki HTML i separatory linii', () => {
   assert.equal(scriptJson('<a>&\u2028'), '"\\u003ca\\u003e\\u0026\\u2028"');
 });
+
+test('readConfig: http://localhost nie jest akceptowany w ALLOWED_ORIGINS', () => {
+  assert.throws(() => readConfig({ ...ENV, ALLOWED_ORIGINS: 'http://localhost:8080' }));
+});

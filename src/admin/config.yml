@@ -58,9 +58,9 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: pl, label: Polski, widget: text, pattern: ['^[\s\S]{1,500}$', 'Od 1 do 500 znaków'] }
-              - { name: it, label: Włoski, widget: text, pattern: ['^[\s\S]{1,500}$', 'Od 1 do 500 znaków'] }
-              - { name: en, label: Angielski, widget: text, pattern: ['^[\s\S]{1,500}$', 'Od 1 do 500 znaków'] }
+              - { name: pl, label: Polski, widget: text, pattern: ['^(?!\s*$)[\s\S]{1,500}$', 'Od 1 do 500 znaków, nie same spacje'] }
+              - { name: it, label: Włoski, widget: text, pattern: ['^(?!\s*$)[\s\S]{1,500}$', 'Od 1 do 500 znaków, nie same spacje'] }
+              - { name: en, label: Angielski, widget: text, pattern: ['^(?!\s*$)[\s\S]{1,500}$', 'Od 1 do 500 znaków, nie same spacje'] }
           - name: menuMode
             label: Menu restauracji
             widget: select
@@ -81,6 +81,7 @@ collections:
               default:
                 config:
                   max_file_size: 10485760
+                  slugify_filename: true
             hint: Jeden plik dla wszystkich języków, maks. 10 MB.
           - name: showOpeningHours
             label: Pokazuj godziny otwarcia
@@ -114,9 +115,9 @@ collections:
                 label: Opis zdjęcia
                 widget: object
                 fields:
-                  - { name: pl, label: Polski, widget: string, pattern: ['^.{1,300}$', 'Od 1 do 300 znaków'] }
-                  - { name: it, label: Włoski, widget: string, pattern: ['^.{1,300}$', 'Od 1 do 300 znaków'] }
-                  - { name: en, label: Angielski, widget: string, pattern: ['^.{1,300}$', 'Od 1 do 300 znaków'] }
+                  - { name: pl, label: Polski, widget: string, pattern: ['^(?!\s*$).{1,300}$', 'Od 1 do 300 znaków, nie same spacje'] }
+                  - { name: it, label: Włoski, widget: string, pattern: ['^(?!\s*$).{1,300}$', 'Od 1 do 300 znaków, nie same spacje'] }
+                  - { name: en, label: Angielski, widget: string, pattern: ['^(?!\s*$).{1,300}$', 'Od 1 do 300 znaków, nie same spacje'] }
               - name: mobilePosition
                 label: Kadr na telefonie
                 widget: select

@@ -80,3 +80,9 @@ test("resolveMenuMode: pdf z plikiem, duży plik ostrzega", () => {
 test("resolveMenuMode: hidden/website bez zmian", () => {
   assert.strictEqual(resolveMenuMode(validateSettings({ ...base(), menuMode: "website" }), "/x").mode, "website");
 });
+
+test("komunikat z CRLF jest normalizowany do LF", () => {
+  const raw = base();
+  const s = validateSettings({ ...raw, maintenanceMessage: { ...raw.maintenanceMessage, pl: "A\r\nB\rC" } });
+  assert.strictEqual(s.maintenanceMessage.pl, "A\nB\nC");
+});

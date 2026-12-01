@@ -19,7 +19,7 @@ function warn(text) {
 
 function prepareDist(root) {
   const dist = path.join(root, "dist");
-  if (path.resolve(dist) !== path.join(root, "dist")) throw new Error("Niebezpieczna ścieżka dist.");
+  if (path.basename(dist) !== "dist" || !path.isAbsolute(dist)) throw new Error("Niebezpieczna ścieżka dist.");
   fs.rmSync(dist, { recursive: true, force: true });
   fs.mkdirSync(dist, { recursive: true });
   return dist;
