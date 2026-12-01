@@ -13,10 +13,13 @@ const QUALITY = 78;
 const SETTINGS = JSON.stringify({ VARIANTS, QUALITY, format: "webp", v: 1 });
 
 function parseArgs(argv) {
-  const args = { force: false, src: process.env.IMAGES_SRC || path.join(ROOT, "src", "assets", "resources", "gallery") };
+  const args = { force: false, src: process.env.IMAGES_SRC ? path.resolve(process.env.IMAGES_SRC) : path.join(ROOT, "src", "assets", "resources", "gallery") };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--force") args.force = true;
-    else if (argv[i] === "--src") args.src = path.resolve(argv[++i] || "");
+    else if (argv[i] === "--src") {
+      if (!argv[i + 1]) throw new Error("--src wymaga ścieżki do katalogu ze źródłami");
+      args.src = path.resolve(argv[++i]);
+    }
     else throw new Error(`Nieznany argument: ${argv[i]}`);
   }
   return args;

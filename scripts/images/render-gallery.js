@@ -12,6 +12,7 @@ const PAGES = [
 ];
 const START = "<!-- gallery:start (generowane: npm run images — nie edytuj ręcznie, zmieniaj scripts/images/gallery.json) -->";
 const END = "<!-- gallery:end -->";
+// Uwaga: komentarz startowy nie może zawierać znaku '>' (patrz [^>]* poniżej).
 const MARKERS = /[ \t]*<!-- gallery:start[^>]*-->[\s\S]*?<!-- gallery:end -->/;
 
 const WAVE =
@@ -54,7 +55,8 @@ function run(argv) {
   for (const page of PAGES) {
     const html = fs.readFileSync(page.file, "utf8");
     if (!MARKERS.test(html)) throw new Error(`${path.relative(ROOT, page.file)}: brak znaczników gallery:start/gallery:end`);
-    const next = html.replace(MARKERS, () => renderSlides(items, page));
+    const eol = html.includes("\r\n") ? "\r\n" : "\n"; // zachowaj zakończenia linii pliku (Windows/autocrlf)
+    const next = html.replace(MARKERS, () => renderSlides(items, page).replace(/\n/g, eol));
     if (next !== html) {
       stale++;
       if (!check) fs.writeFileSync(page.file, next);
