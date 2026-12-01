@@ -1,10 +1,19 @@
 {
+  "scripts": {
+    "images": "node scripts/images/index.js",
+    "images:convert": "node scripts/images/convert.js",
+    "images:html": "node scripts/images/render-gallery.js"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
   "dependencies": {
     "preline": "^2.7.0"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.1"
   }
 }
