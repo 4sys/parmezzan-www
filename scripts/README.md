@@ -12,7 +12,7 @@ Skrypt utworzy menu w wersji polskiej, angielskiej i włoskiej.
 
 Lista zdjęć jest w `scripts/images/gallery.json` (nazwa pliku wynikowego, plik źródłowy, opisy `alt` PL/IT/EN, opcjonalnie `mobilePosition`: `left`/`center`/`right`). Z niej generowane są pliki WebP i HTML galerii w `src/index.html`, `src/en/index.html` i `src/it/index.html` (między znacznikami `<!-- gallery:start -->` i `<!-- gallery:end -->` — nie edytuj ich ręcznie).
 
-Wymagany Node >= 18.17 (macOS/Windows/Linux) i `npm install` (biblioteka `sharp`). Oryginały (JPG) trzymamy poza repozytorium; katalog wskaż parametrem `--src`, zmienną `IMAGES_SRC` albo skopiuj je do `src/assets/resources/gallery` (ten katalog jest w `.gitignore`):
+Wymagany Node >= 20.9 (macOS/Windows/Linux) i `npm install` (biblioteka `sharp`). Oryginały (JPG) trzymamy poza repozytorium; katalog wskaż parametrem `--src`, zmienną `IMAGES_SRC` albo skopiuj je do `src/assets/resources/gallery` (ten katalog jest w `.gitignore`):
 
 ```bash
 npm run images -- --src "/ścieżka/do/zdjęć"
