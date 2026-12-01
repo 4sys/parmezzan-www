@@ -1,0 +1,130 @@
+# Panel Sveltia CMS (https://sveltiacms.app/docs) — konfiguracja dla parmezzan.pl.
+# Ścieżki plików są względem katalogu głównego repozytorium.
+
+backend:
+  name: github
+  repo: 4sys/parmezzan-www
+  branch: master
+  # Logowanie przez Azure Functions tej samej aplikacji SWA (api/src/oauth.js).
+  # Zawsze produkcja: aplikacja OAuth GitHuba ma jeden adres callback.
+  base_url: https://parmezzan.pl
+  auth_endpoint: api/auth
+  auth_scope: repo
+  commit_messages:
+    create: 'CMS: utworzono {{collection}} „{{slug}}”'
+    update: 'CMS: zmieniono {{collection}} „{{slug}}”'
+    delete: 'CMS: usunięto {{collection}} „{{slug}}”'
+    uploadMedia: 'CMS: dodano plik „{{path}}”'
+    deleteMedia: 'CMS: usunięto plik „{{path}}”'
+
+# Zmiany trafiają na gałąź cms/... i do pull requesta do master (podgląd SWA);
+# „Publikuj” scala pull request.
+publish_mode: editorial_workflow
+
+site_url: https://parmezzan.pl
+display_url: https://parmezzan.pl
+
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 10485760
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2560
+          height: 2560
+
+collections:
+  - name: settings
+    label: Ustawienia strony
+    files:
+      - name: site
+        label: Ustawienia strony
+        file: content/settings.json
+        format: json
+        fields:
+          - name: siteEnabled
+            label: Strona włączona
+            widget: boolean
+            default: true
+            hint: Wyłączenie pokazuje na wszystkich adresach komunikat o pracach technicznych (panel /admin działa dalej).
+          - name: maintenanceMessage
+            label: Komunikat o pracach technicznych
+            widget: object
+            collapsed: true
+            fields:
+              - { name: pl, label: Polski, widget: text, pattern: ['^[\s\S]{1,500}$', 'Od 1 do 500 znaków'] }
+              - { name: it, label: Włoski, widget: text, pattern: ['^[\s\S]{1,500}$', 'Od 1 do 500 znaków'] }
+              - { name: en, label: Angielski, widget: text, pattern: ['^[\s\S]{1,500}$', 'Od 1 do 500 znaków'] }
+          - name: menuMode
+            label: Menu restauracji
+            widget: select
+            default: hidden
+            options:
+              - { label: Nie pokazuj, value: hidden }
+              - { label: Menu strony internetowej, value: website }
+              - { label: Menu jako PDF, value: pdf }
+            hint: „Menu jako PDF” wymaga wgrania pliku poniżej — bez pliku strona pokaże menu internetowe.
+          - name: menuPdf
+            label: Plik PDF z menu
+            widget: file
+            required: false
+            accept: application/pdf,.pdf
+            media_folder: /src/assets/menu
+            public_folder: /assets/menu
+            media_libraries:
+              default:
+                config:
+                  max_file_size: 10485760
+            hint: Jeden plik dla wszystkich języków, maks. 10 MB.
+          - name: showOpeningHours
+            label: Pokazuj godziny otwarcia
+            widget: boolean
+            default: false
+
+  - name: gallery
+    label: Galeria
+    files:
+      - name: gallery
+        label: Galeria zdjęć
+        file: scripts/images/gallery.json
+        format: json
+        fields:
+          - name: items
+            label: Zdjęcia
+            label_singular: Zdjęcie
+            widget: list
+            min: 1
+            summary: '{{fields.alt.pl}}'
+            thumbnail: image
+            fields:
+              - name: image
+                label: Zdjęcie
+                widget: image
+                required: false
+                media_folder: /src/assets/uploads/gallery
+                public_folder: /assets/uploads/gallery
+                hint: Zdjęcie zostanie zmniejszone i zapisane jako WebP. Pierwsze zdjęcia galerii nie mają tu podglądu — to poprawne.
+              - name: alt
+                label: Opis zdjęcia
+                widget: object
+                fields:
+                  - { name: pl, label: Polski, widget: string, pattern: ['^.{1,300}$', 'Od 1 do 300 znaków'] }
+                  - { name: it, label: Włoski, widget: string, pattern: ['^.{1,300}$', 'Od 1 do 300 znaków'] }
+                  - { name: en, label: Angielski, widget: string, pattern: ['^.{1,300}$', 'Od 1 do 300 znaków'] }
+              - name: mobilePosition
+                label: Kadr na telefonie
+                widget: select
+                default: center
+                options:
+                  - { label: Lewa strona, value: left }
+                  - { label: Środek, value: center }
+                  - { label: Prawa strona, value: right }
+              # Pola techniczne pierwszych zdjęć (oryginały poza repozytorium, PRZ-5).
+              - { name: name, label: Identyfikator, widget: hidden }
+              - { name: source, label: Plik źródłowy, widget: hidden }
