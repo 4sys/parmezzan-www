@@ -54,7 +54,8 @@ function run(argv) {
   let stale = 0;
   for (const page of PAGES) {
     const html = fs.readFileSync(page.file, "utf8");
-    if (!MARKERS.test(html)) throw new Error(`${path.relative(ROOT, page.file)}: brak znaczników gallery:start/gallery:end`);
+    const markerCount = (html.match(/<!-- gallery:start/g) || []).length;
+    if (markerCount !== 1 || !MARKERS.test(html)) throw new Error(`${path.relative(ROOT, page.file)}: wymagana dokładnie jedna para znaczników gallery:start/gallery:end`);
     const eol = html.includes("\r\n") ? "\r\n" : "\n"; // zachowaj zakończenia linii pliku (Windows/autocrlf)
     const next = html.replace(MARKERS, () => renderSlides(items, page).replace(/\n/g, eol));
     if (next !== html) {

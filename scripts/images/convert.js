@@ -37,17 +37,24 @@ function readLock() {
   }
 }
 
+function writeLock(items) {
+  fs.writeFileSync(LOCK_FILE, JSON.stringify({ items }, null, 2) + "\n");
+}
+
 async function convertOne(item, srcFile, sourceSha256) {
   const outputs = {};
   for (const [variant, width] of Object.entries(VARIANTS)) {
     fs.mkdirSync(path.join(IMAGES_DIR, variant), { recursive: true });
     // sharp domyślnie odrzuca EXIF/XMP/IPTC/ICC i zapisuje w sRGB; rotate() stosuje orientację EXIF.
+    const target = outPath(variant, item.name);
+    const tmp = `${target}.tmp`; // zapis atomowy: nieudana konwersja nie zostawia uszkodzonego pliku docelowego
     const info = await sharp(srcFile)
       .rotate()
       .resize({ width, withoutEnlargement: true })
       .toColorspace("srgb")
       .webp({ quality: QUALITY })
-      .toFile(outPath(variant, item.name));
+      .toFile(tmp);
+    fs.renameSync(tmp, target);
     outputs[variant] = { width: info.width, height: info.height, bytes: info.size };
   }
   return { source: item.source, sourceSha256, settings: SETTINGS, outputs };
@@ -77,34 +84,38 @@ async function run(argv) {
   let converted = 0;
   let skipped = 0;
 
-  for (const item of items) {
-    const srcFile = path.join(args.src, item.source);
-    const prev = lock[item.name];
-    if (!fs.existsSync(srcFile)) {
-      if (prev && prev.source === item.source && prev.settings === SETTINGS && outputsExist(item.name)) {
+  try {
+    for (const item of items) {
+      const srcFile = path.join(args.src, item.source);
+      const prev = lock[item.name];
+      if (!fs.existsSync(srcFile)) {
+        if (!args.force && prev && prev.source === item.source && prev.settings === SETTINGS && outputsExist(item.name)) {
+          nextLock[item.name] = prev;
+          skipped++;
+          console.log(`= ${item.name}: brak źródła (${item.source}), pliki wynikowe aktualne`);
+          continue;
+        }
+        throw new Error(`Brak pliku źródłowego ${srcFile} (katalog źródeł: --src / IMAGES_SRC)`);
+      }
+      const sourceSha256 = sha256(srcFile);
+      const upToDate = prev && prev.sourceSha256 === sourceSha256 && prev.settings === SETTINGS && outputsExist(item.name);
+      if (upToDate && !args.force) {
         nextLock[item.name] = prev;
         skipped++;
-        console.log(`= ${item.name}: brak źródła (${item.source}), pliki wynikowe aktualne`);
+        console.log(`= ${item.name}: bez zmian`);
         continue;
       }
-      throw new Error(`Brak pliku źródłowego ${srcFile} (katalog źródeł: --src / IMAGES_SRC)`);
+      nextLock[item.name] = await convertOne(item, srcFile, sourceSha256);
+      converted++;
+      const sizes = Object.entries(nextLock[item.name].outputs).map(([v, o]) => `${v} ${o.width}x${o.height} ${Math.round(o.bytes / 1024)} KB`);
+      console.log(`+ ${item.name} <- ${item.source}: ${sizes.join(", ")}`);
     }
-    const sourceSha256 = sha256(srcFile);
-    const upToDate = prev && prev.sourceSha256 === sourceSha256 && prev.settings === SETTINGS && outputsExist(item.name);
-    if (upToDate && !args.force) {
-      nextLock[item.name] = prev;
-      skipped++;
-      console.log(`= ${item.name}: bez zmian`);
-      continue;
-    }
-    nextLock[item.name] = await convertOne(item, srcFile, sourceSha256);
-    converted++;
-    const sizes = Object.entries(nextLock[item.name].outputs).map(([v, o]) => `${v} ${o.width}x${o.height} ${Math.round(o.bytes / 1024)} KB`);
-    console.log(`+ ${item.name} <- ${item.source}: ${sizes.join(", ")}`);
+  } finally {
+    // Zapisz lock także po błędzie, żeby kolejny przebieg nie konwertował od nowa już gotowych zdjęć.
+    writeLock(nextLock);
   }
 
   const removed = pruneStale(new Set(items.map((i) => i.name)));
-  fs.writeFileSync(LOCK_FILE, JSON.stringify({ items: nextLock }, null, 2) + "\n");
   console.log(`Gotowe: przetworzono ${converted}, pominięto ${skipped}, usunięto ${removed}.`);
 }
 

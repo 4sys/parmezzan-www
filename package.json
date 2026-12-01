@@ -4,6 +4,9 @@
     "images:convert": "node scripts/images/convert.js",
     "images:html": "node scripts/images/render-gallery.js"
   },
+  "engines": {
+    "node": ">=20.9"
+  },
   "dependencies": {
     "preline": "^2.7.0"
   },
