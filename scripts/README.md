@@ -1,12 +1,14 @@
-## Jak utworzyć menu
+## Jak utworzyć menu (strony menu PL/EN/IT)
 
-Otwórz Terminal i wykonaj:
+Strony menu (`menu.html`, `en/menu.html`, `it/menu.html`) powstają z `scripts/TemplateBuilder` (dane w `data.json`, szablony `template_*.html`) przy każdym buildzie strony. Zmień dane lub szablon i wykonaj w katalogu głównym repozytorium:
 
 ```bash
-cd scripts/TemplateBuilder && node build.js
+npm ci            # tylko za pierwszym razem
+npm run build     # wynik w dist/ (dodaj -- --skip-images, aby pominąć konwersję zdjęć)
+npm run serve     # podgląd: http://localhost:8080
 ```
 
-Skrypt utworzy menu w wersji polskiej, angielskiej i włoskiej.
+Wyniku nie trzeba commitować: `dist/` jest w `.gitignore`, a wdrożenie buduje stronę w CI. Czy menu jest widoczne na stronie, zależy od ustawienia `menuMode` w `content/settings.json` (zob. [README](../README.md)).
 
 ## Zdjęcia galerii (sekcja ze slajdami pod filmem)
 
