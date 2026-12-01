@@ -7,13 +7,15 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
-const { ROOT, IMAGES_DIR, LOCK_FILE, VARIANTS, loadGallery } = require("./lib");
+const { ROOT, UPLOADS_DIR, IMAGES_DIR, LOCK_FILE, VARIANTS, loadGallery } = require("./lib");
 
 const QUALITY = 78;
 const SETTINGS = JSON.stringify({ VARIANTS, QUALITY, format: "webp", v: 1 });
 
+const defaultSrc = () => (process.env.IMAGES_SRC ? path.resolve(process.env.IMAGES_SRC) : path.join(ROOT, "src", "assets", "resources", "gallery"));
+
 function parseArgs(argv) {
-  const args = { force: false, src: process.env.IMAGES_SRC ? path.resolve(process.env.IMAGES_SRC) : path.join(ROOT, "src", "assets", "resources", "gallery") };
+  const args = { force: false, src: defaultSrc() };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--force") args.force = true;
     else if (argv[i] === "--src") {
@@ -76,22 +78,48 @@ function pruneStale(names) {
   return removed;
 }
 
-async function run(argv) {
-  const args = parseArgs(argv);
+// Ścieżka pliku wgranego przez CMS; musi leżeć w src/assets/uploads/gallery.
+function uploadFile(item) {
+  const file = path.resolve(ROOT, "src", `.${item.image}`);
+  if (!file.startsWith(UPLOADS_DIR + path.sep)) throw new Error(`'${item.name}': ścieżka poza src/assets/uploads/gallery (${item.image})`);
+  return file;
+}
+
+const uploadUpToDate = (item, srcFile) => {
+  const srcTime = fs.statSync(srcFile).mtimeMs;
+  return Object.keys(VARIANTS).every((v) => fs.existsSync(outPath(v, item.name)) && fs.statSync(outPath(v, item.name)).mtimeMs >= srcTime);
+};
+
+async function convertGallery({ src = defaultSrc(), force = false } = {}) {
   const items = loadGallery();
-  const lock = readLock();
-  const nextLock = {};
-  let converted = 0;
-  let skipped = 0;
+  const prevLock = readLock();
+  const names = new Set(items.map((i) => i.name));
+  // Start od poprzednich wpisów (dla nazw nadal w galerii), żeby błąd w połowie nie gubił nieprzetworzonych.
+  const nextLock = Object.fromEntries(Object.entries(prevLock).filter(([name]) => names.has(name)));
+  const converted = [];
+  const skipped = [];
 
   try {
     for (const item of items) {
-      const srcFile = path.join(args.src, item.source);
-      const prev = lock[item.name];
+      if (item.kind === "upload") {
+        const srcFile = uploadFile(item);
+        if (!fs.existsSync(srcFile)) throw new Error(`Brak pliku zdjęcia ${srcFile} (pole 'image': ${item.image})`);
+        if (!force && uploadUpToDate(item, srcFile)) {
+          skipped.push(item.name);
+          console.log(`= ${item.name}: bez zmian`);
+          continue;
+        }
+        await convertOne(item, srcFile, null);
+        converted.push(item.name);
+        console.log(`+ ${item.name} <- ${item.image}`);
+        continue;
+      }
+      const srcFile = path.join(src, item.source);
+      const prev = prevLock[item.name];
       if (!fs.existsSync(srcFile)) {
-        if (!args.force && prev && prev.source === item.source && prev.settings === SETTINGS && outputsExist(item.name)) {
+        if (!force && prev && prev.source === item.source && prev.settings === SETTINGS && outputsExist(item.name)) {
           nextLock[item.name] = prev;
-          skipped++;
+          skipped.push(item.name);
           console.log(`= ${item.name}: brak źródła (${item.source}), pliki wynikowe aktualne`);
           continue;
         }
@@ -99,27 +127,33 @@ async function run(argv) {
       }
       const sourceSha256 = sha256(srcFile);
       const upToDate = prev && prev.sourceSha256 === sourceSha256 && prev.settings === SETTINGS && outputsExist(item.name);
-      if (upToDate && !args.force) {
+      if (upToDate && !force) {
         nextLock[item.name] = prev;
-        skipped++;
+        skipped.push(item.name);
         console.log(`= ${item.name}: bez zmian`);
         continue;
       }
       nextLock[item.name] = await convertOne(item, srcFile, sourceSha256);
-      converted++;
+      converted.push(item.name);
       const sizes = Object.entries(nextLock[item.name].outputs).map(([v, o]) => `${v} ${o.width}x${o.height} ${Math.round(o.bytes / 1024)} KB`);
       console.log(`+ ${item.name} <- ${item.source}: ${sizes.join(", ")}`);
     }
   } finally {
     // Zapisz lock także po błędzie, żeby kolejny przebieg nie konwertował od nowa już gotowych zdjęć.
-    writeLock(nextLock);
+    // Pozycje 'upload' nie trafiają do locka (decyduje mtime).
+    writeLock(Object.fromEntries(items.filter((i) => nextLock[i.name]).map((i) => [i.name, nextLock[i.name]])));
   }
 
-  const removed = pruneStale(new Set(items.map((i) => i.name)));
-  console.log(`Gotowe: przetworzono ${converted}, pominięto ${skipped}, usunięto ${removed}.`);
+  const removed = pruneStale(names);
+  console.log(`Gotowe: przetworzono ${converted.length}, pominięto ${skipped.length}, usunięto ${removed}.`);
+  return { converted, skipped };
 }
 
-module.exports = { run };
+async function run(argv) {
+  return convertGallery(parseArgs(argv));
+}
+
+module.exports = { run, convertGallery };
 
 if (require.main === module) {
   run(process.argv.slice(2)).catch((err) => {
