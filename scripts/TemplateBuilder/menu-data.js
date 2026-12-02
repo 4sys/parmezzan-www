@@ -131,7 +131,11 @@ function normalizeSection(raw, file, warn) {
 /** Sekcje menu z folderu (pliki *.json), posortowane wg „Kolejność”, potem wg nazwy pliku. */
 function loadSections(dir, warn) {
   if (!fs.existsSync(dir)) throw new Error(`Brak katalogu z treścią menu: ${dir}`);
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+  const files = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.endsWith(".json"))
+    .map((e) => e.name)
+    .sort();
   const sections = files
     .map((file) => {
       let raw;

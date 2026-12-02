@@ -133,7 +133,7 @@ collections:
         label: Tytuł sekcji / Titolo della sezione
         widget: object
         fields:
-          - { name: pl, label: Polski / Polacco, widget: string, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+          - { name: pl, label: Polski / Polacco, widget: string, pattern: ['^(?!\s*$).{1,200}$', 'Od 1 do 200 znaków, nie same spacje / Da 1 a 200 caratteri, non solo spazi'] }
           - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
           - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
       - name: description
