@@ -1,7 +1,7 @@
 "use strict";
 
 const ADMIN_CSP =
-  "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; " +
+  "default-src 'self'; script-src 'self' https://unpkg.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; " +
   "font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; " +
   "media-src 'self' blob:; frame-src blob:; " +
   "connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; " +

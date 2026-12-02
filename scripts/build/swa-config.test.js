@@ -13,6 +13,11 @@ test("stałe części konfiguracji", () => {
   assert.strictEqual(c.globalHeaders["X-Frame-Options"], "SAMEORIGIN");
 });
 
+test("CSP panelu pozwala na WebAssembly (dekodowanie HEIC), ale nie na 'unsafe-eval'", () => {
+  assert.match(ADMIN_CSP, /script-src[^;]*'wasm-unsafe-eval'/);
+  assert.doesNotMatch(ADMIN_CSP, /'unsafe-eval'/);
+});
+
 test("/admin* pierwszy, potem /api/*", () => {
   for (const siteEnabled of [true, false]) {
     const c = buildSwaConfig({ siteEnabled, menuMode: "website" });
