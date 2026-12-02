@@ -4,11 +4,11 @@
 // na Azure Functions. Czyste funkcje: wejście { url, headers, env }, wyjście
 // { status, headers, body }. Rejestracja funkcji HTTP jest w index.js.
 //
-// Protokół (okno popup otwierane przez CMS):
 // Konfiguracja (App settings w SWA): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET i OAUTH_BASE_URL
 // (WYMAGANE, np. https://parmezzan.pl — origin, z którego budowany jest redirect_uri;
 // brak któregokolwiek z trzech daje CONFIG_MISSING). Opcjonalnie ALLOWED_ORIGINS.
 //
+// Protokół (okno popup otwierane przez CMS):
 //   1. GET /api/auth?provider=github&site_id=...&scope=repo
 //      → 302 do GitHuba z losowym `state` (kopia w ciasteczku HttpOnly).
 //   2. GET /api/callback?code=...&state=...
@@ -181,7 +181,7 @@ function errorResponse(error, allowedOrigins) {
   });
 }
 
-function handleAuth({ url, headers, env }) {
+function handleAuth({ url, env }) {
   let config;
   try {
     config = readConfig(env);
