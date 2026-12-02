@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { loadSettings, resolveMenuMode } = require("./settings");
+const { visibleRows, openingHoursAction } = require("./opening-hours");
 const { applyBlock, assertNoMarkers, menuLinkAction, renderMaintenanceMessage } = require("./html");
 const { buildSwaConfig } = require("./swa-config");
 const { buildSitemap } = require("./sitemap");
@@ -59,18 +60,32 @@ function transform(dist, rel, fn) {
   }
 }
 
+const pageLang = (rel) => (rel.startsWith("en/") ? "en" : rel.startsWith("it/") ? "it" : "pl");
+
+/** Akcja bloku godzin dla strony: usunięcie (wyłączone / brak wierszy) albo render wierszy. */
+function hoursActionFor(settings) {
+  if (!settings.showOpeningHours) return () => "remove";
+  const { rows, warnings } = visibleRows(settings.openingHours);
+  warnings.forEach(warn);
+  if (rows.length === 0) {
+    warn("Godziny otwarcia są włączone, ale żaden wiersz nie jest wypełniony — kolumna ukryta.");
+    return () => "remove";
+  }
+  return (rel) => openingHoursAction(rows, pageLang(rel));
+}
+
 function processPages(dist, settings, menu) {
-  const hours = settings.showOpeningHours ? "keep" : "remove";
+  const hoursFor = hoursActionFor(settings);
   const link = menuLinkAction(menu.mode, menu.pdfUrl);
   INDEX_PAGES.forEach((rel) =>
     transform(dist, rel, (h) => {
       let out = applyBlock(h, "menu-link", link, { required: true });
       out = applyBlock(out, "menu-button", link, { required: true });
-      return applyBlock(out, "opening-hours", hours, { required: true });
+      return applyBlock(out, "opening-hours", hoursFor(rel), { required: true });
     })
   );
   MENU_PAGES.forEach((rel) =>
-    transform(dist, rel, (h) => applyBlock(h, "opening-hours", hours, { required: true }))
+    transform(dist, rel, (h) => applyBlock(h, "opening-hours", hoursFor(rel), { required: true }))
   );
   transform(dist, "maintenance.html", (h) =>
     applyBlock(h, "maintenance-message", () => renderMaintenanceMessage(settings.maintenanceMessage), {

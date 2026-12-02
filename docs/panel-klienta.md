@@ -36,6 +36,7 @@ Otwórz „Ustawienia strony".
   - „Menu strony internetowej": przycisk i link prowadzą do menu na stronie.
   - „Menu jako PDF": przycisk i link otwierają plik PDF w nowej karcie. Wgraj plik w polu „Plik PDF z menu" (jeden plik dla wszystkich języków, maks. 10 MB). Bez pliku strona pokaże zwykłe menu na stronie.
 - **Pokazuj godziny otwarcia.** Włącza lub wyłącza godziny otwarcia na stronie.
+- **Godziny otwarcia.** Cztery wiersze: w każdym wpisz dni (po polsku, włosku i angielsku, np. „Poniedziałek - Środa”) oraz godziny od i do w formacie GG:MM (np. 11:00 i 19:00). Na stronie pokażą się tylko wypełnione wiersze — czwarty możesz zostawić pusty na zapas. Kolejność wierszy zmienisz strzałkami.
 
 ## Zapis, podgląd, publikacja
 

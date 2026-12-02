@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("fs");
+const { normalizeOpeningHours } = require("./opening-hours");
 const path = require("path");
 
 const MENU_MODES = ["hidden", "website", "pdf"];
@@ -60,6 +61,7 @@ function validateSettings(raw) {
     menuMode: raw.menuMode,
     menuPdf,
     showOpeningHours,
+    openingHours: normalizeOpeningHours(raw.openingHours),
   });
 }
 

@@ -7,5 +7,43 @@
   },
   "menuMode": "hidden",
   "menuPdf": "",
-  "showOpeningHours": false
+  "showOpeningHours": false,
+  "openingHours": [
+    {
+      "days": {
+        "pl": "Poniedziałek - Środa",
+        "it": "Lunedì - Mercoledì",
+        "en": "Monday - Wednesday"
+      },
+      "from": "11:00",
+      "to": "19:00"
+    },
+    {
+      "days": {
+        "pl": "Czwartek - Sobota",
+        "it": "Giovedì - Sabato",
+        "en": "Thursday - Saturday"
+      },
+      "from": "11:00",
+      "to": "22:00"
+    },
+    {
+      "days": {
+        "pl": "Niedziela",
+        "it": "Domenica",
+        "en": "Sunday"
+      },
+      "from": "12:00",
+      "to": "21:30"
+    },
+    {
+      "days": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "from": "",
+      "to": ""
+    }
+  ]
 }
