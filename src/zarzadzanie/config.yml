@@ -111,6 +111,176 @@ collections:
               - { name: from, label: Od / Dalle, widget: string, required: false, hint: 'GG:MM, np. / es. 11:00', pattern: ['^$|^([01]\d|2[0-3]):[0-5]\d$', 'Format GG:MM, np. 09:00 / Formato HH:MM, es. 09:00'] }
               - { name: to, label: Do / Alle, widget: string, required: false, hint: 'GG:MM, np. / es. 19:00', pattern: ['^$|^([01]\d|2[0-3]):[0-5]\d$', 'Format GG:MM, np. 21:30 / Formato HH:MM, es. 21:30'] }
 
+  - name: menu
+    label: Menu – sekcje i dania / Menu – sezioni e piatti
+    label_singular: Sekcja menu / Sezione del menu
+    description: 'Każda sekcja to osobny wpis („Nowy wpis” dodaje sekcję). „Kolejność” ustala położenie (mniejsza liczba = wyżej). / Ogni sezione è una voce a sé („Nuova voce” aggiunge una sezione). „Ordine” decide la posizione (numero più basso = più in alto).'
+    folder: content/menu
+    extension: json
+    format: json
+    create: true
+    slug: '{{title.pl}}'
+    summary: '{{title.pl}}'
+    sortable_fields:
+      fields: [order, title.pl]
+      default:
+        field: order
+        direction: ascending
+    fields:
+      - { name: order, label: Kolejność / Ordine, widget: number, value_type: int, min: 0, default: 1000, hint: 'Liczba całkowita; mniejsza = wyżej w menu (np. 10, 20, 30…). / Numero intero; più basso = più in alto nel menu (es. 10, 20, 30…).' }
+      - { name: visible, label: Widoczna / Visibile, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć całą sekcję na stronie (dane zostają). / Disattiva per nascondere l’intera sezione dal sito (i dati restano).' }
+      - name: title
+        label: Tytuł sekcji / Titolo della sezione
+        widget: object
+        fields:
+          - { name: pl, label: Polski / Polacco, widget: string, pattern: ['^(?!\s*$).{1,200}$', 'Od 1 do 200 znaków, nie same spacje / Da 1 a 200 caratteri, non solo spazi'] }
+          - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+          - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+      - name: description
+        label: Opis sekcji / Descrizione della sezione
+        widget: object
+        required: false
+        hint: 'Opcjonalny; pusty opis nie pojawia się na stronie. / Facoltativa; una descrizione vuota non compare sul sito.'
+        fields:
+          - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+          - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+          - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+      - name: dishes
+        label: Dania / Piatti
+        label_singular: Danie / Piatto
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.name.pl}} {{fields.ingredients.pl}} {{fields.price}}'
+        hint: 'Przeciągnij, aby zmienić kolejność dań w sekcji. / Trascina per cambiare l’ordine dei piatti nella sezione.'
+        fields:
+          - { name: visible, label: Widoczne / Visibile, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć na stronie bez usuwania (dane zostają). / Disattiva per nasconderlo dal sito senza eliminarlo (i dati restano).' }
+          - name: name
+            label: Nazwa / Nome
+            widget: object
+            hint: 'Można zostawić puste (sam opis i cena, np. dopisek do dania). Puste tłumaczenie zastąpi nazwa z innego języka. / Si può lasciare vuoto (solo descrizione e prezzo). Una traduzione vuota viene sostituita dal nome di un’altra lingua.'
+            fields:
+              - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+              - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+              - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+          - name: ingredients
+            label: Opis / składniki / Descrizione / ingredienti
+            widget: object
+            fields:
+              - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,500}$', 'Maks. 500 znaków / Max 500 caratteri'] }
+              - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,500}$', 'Maks. 500 znaków / Max 500 caratteri'] }
+              - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,500}$', 'Maks. 500 znaków / Max 500 caratteri'] }
+          - { name: price, label: Cena / Prezzo, widget: string, required: false, hint: 'Tekst widoczny na stronie, np. 24,- albo 12,- | 100g. / Testo mostrato sul sito, es. 24,- oppure 12,- | 100g.', pattern: ['^.{0,60}$', 'Maks. 60 znaków / Max 60 caratteri'] }
+          - name: icons
+            label: Ikony / Icone
+            widget: select
+            multiple: true
+            required: false
+            options:
+              - { label: Wegetariańskie / Vegetariano, value: vegetarian }
+              - { label: Ostre / Piccante, value: spicy }
+          - name: tags
+            label: Tagi / Etichette
+            widget: select
+            multiple: true
+            required: false
+            options:
+              - { label: Nowość / Novità, value: new }
+              - { label: Polecane / Consigliato, value: recommended }
+              - { label: Bez glutenu / Senza glutine, value: gluten-free }
+              - { label: Sezonowe / Stagionale, value: seasonal }
+              - { label: Bez mięsa / Senza carne, value: meat-free }
+          - name: variants
+            label: Warianty / Varianti
+            label_singular: Wariant / Variante
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name.pl}} {{fields.ingredients.pl}} {{fields.price}}'
+            hint: 'Opcjonalne podpozycje dania (np. rozmiary), pod daniem z wcięciem. Przeciągnij, aby zmienić kolejność. / Voci facoltative del piatto (es. porzioni), mostrate sotto con rientro. Trascina per cambiare l’ordine.'
+            fields:
+              - { name: visible, label: Widoczne / Visibile, widget: boolean, default: true, hint: 'Wyłącz, aby ukryć na stronie bez usuwania (dane zostają). / Disattiva per nasconderlo dal sito senza eliminarlo (i dati restano).' }
+              - name: name
+                label: Nazwa / Nome
+                widget: object
+                hint: 'Można zostawić puste (sam opis i cena, np. dopisek do dania). Puste tłumaczenie zastąpi nazwa z innego języka. / Si può lasciare vuoto (solo descrizione e prezzo). Una traduzione vuota viene sostituita dal nome di un’altra lingua.'
+                fields:
+                  - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+                  - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+                  - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,200}$', 'Maks. 200 znaków / Max 200 caratteri'] }
+              - name: ingredients
+                label: Opis / składniki / Descrizione / ingredienti
+                widget: object
+                fields:
+                  - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,500}$', 'Maks. 500 znaków / Max 500 caratteri'] }
+                  - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,500}$', 'Maks. 500 znaków / Max 500 caratteri'] }
+                  - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,500}$', 'Maks. 500 znaków / Max 500 caratteri'] }
+              - { name: price, label: Cena / Prezzo, widget: string, required: false, hint: 'Tekst widoczny na stronie, np. 24,- albo 12,- | 100g. / Testo mostrato sul sito, es. 24,- oppure 12,- | 100g.', pattern: ['^.{0,60}$', 'Maks. 60 znaków / Max 60 caratteri'] }
+              - name: icons
+                label: Ikony / Icone
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: Wegetariańskie / Vegetariano, value: vegetarian }
+                  - { label: Ostre / Piccante, value: spicy }
+              - name: tags
+                label: Tagi / Etichette
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: Nowość / Novità, value: new }
+                  - { label: Polecane / Consigliato, value: recommended }
+                  - { label: Bez glutenu / Senza glutine, value: gluten-free }
+                  - { label: Sezonowe / Stagionale, value: seasonal }
+                  - { label: Bez mięsa / Senza carne, value: meat-free }
+
+  - name: menu-info
+    label: Menu – informacje pod menu / Menu – info sotto il menu
+    files:
+      - name: menu-info
+        label: Informacje pod menu / Info sotto il menu
+        file: content/menu-info.json
+        format: json
+        fields:
+          - name: note
+            label: Tekst informacyjny / Testo informativo
+            widget: object
+            required: false
+            hint: 'Akapit nad słownikiem; pusty nie pojawia się na stronie. / Paragrafo sopra il glossario; se vuoto non compare sul sito.'
+            fields:
+              - { name: pl, label: Polski / Polacco, widget: text, required: false, pattern: ['^[\s\S]{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
+              - { name: it, label: Włoski / Italiano, widget: text, required: false, pattern: ['^[\s\S]{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
+              - { name: en, label: Angielski / Inglese, widget: text, required: false, pattern: ['^[\s\S]{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
+          - name: glossary
+            label: Słownik pojęć / Glossario
+            label_singular: Pojęcie / Termine
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.term}}'
+            hint: 'Wyświetlany pod menu po legendzie ikon; przeciągnij, aby zmienić kolejność. Pusty słownik = tylko legenda. / Mostrato sotto il menu dopo la legenda delle icone; trascina per cambiare l’ordine. Glossario vuoto = solo la legenda.'
+            fields:
+              - { name: visible, label: Widoczne / Visibile, widget: boolean, default: true }
+              - { name: term, label: Pojęcie (wszystkie języki) / Termine (tutte le lingue), widget: string, pattern: ['^(?!\s*$).{1,100}$', 'Od 1 do 100 znaków, nie same spacje / Da 1 a 100 caratteri, non solo spazi'] }
+              - name: definition
+                label: Definicja / Definizione
+                widget: object
+                fields:
+                  - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+                  - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+                  - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+          - name: allergenNote
+            label: Uwaga o alergenach / Nota sugli allergeni
+            widget: object
+            required: false
+            hint: 'Pusta nie pojawia się na stronie. / Se vuota non compare sul sito.'
+            fields:
+              - { name: pl, label: Polski / Polacco, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+              - { name: it, label: Włoski / Italiano, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+              - { name: en, label: Angielski / Inglese, widget: string, required: false, pattern: ['^.{0,300}$', 'Maks. 300 znaków / Max 300 caratteri'] }
+
   - name: gallery
     label: Galeria / Galleria
     files:

@@ -1,0 +1,84 @@
+{
+  "order": 120,
+  "visible": true,
+  "title": {
+    "pl": "LODY RZEMIEŚLNICZE",
+    "it": "GELATO ARTIGIANALE",
+    "en": "ARTISANAL ICE CREAM"
+  },
+  "description": {
+    "pl": "zapytaj obsługę o dostępne smaki",
+    "it": "chiedi al personale i gusti disponibili",
+    "en": "ask the staff about available flavors"
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "KLASYCZNE",
+        "it": "KLASYCZNE",
+        "en": "KLASYCZNE"
+      },
+      "ingredients": {
+        "pl": "jeden smak",
+        "it": "un gusto",
+        "en": "one flavor"
+      },
+      "price": "6,- | 100g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "ingredients": {
+        "pl": "dwa smaki",
+        "it": "due gusti",
+        "en": "two flavors"
+      },
+      "price": "12,- | 185g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "ingredients": {
+        "pl": "trzy smaki",
+        "it": "tre gusti",
+        "en": "three flavors"
+      },
+      "price": "18,- | 265g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "ingredients": {
+        "pl": "SMAK PREMIUM",
+        "it": "GUSTO PREMIUM",
+        "en": "PREMIUM FLAVOR"
+      },
+      "price": "+2,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

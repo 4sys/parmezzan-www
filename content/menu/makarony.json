@@ -1,0 +1,176 @@
+{
+  "order": 80,
+  "visible": true,
+  "title": {
+    "pl": "MAKARONY",
+    "it": "PASTA",
+    "en": "PASTA"
+  },
+  "description": {
+    "pl": "makarony jajeczne - dostępne od wtorku do niedzieli",
+    "it": "pasta all’uovo - disponibile da martedì a domenica",
+    "en": "egg pasta - available from Tuesday to Sunday"
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPAGHETTI ALL’AMATRICIANA",
+        "it": "SPAGHETTI ALL’AMATRICIANA",
+        "en": "SPAGHETTI ALL’AMATRICIANA"
+      },
+      "ingredients": {
+        "pl": "guanciale - Nduja - cebula - pomidory Pelati - peperoncino - Pecorino Romano D.O.P. - Grana Padano D.O.P.",
+        "it": "guanciale -  Nduja - cipolla - pomodori Pelati - peperoncino - Pecorino Romano D.O.P. - Grana Padano D.O.P.",
+        "en": "guanciale - Nduja - onion - Pelati tomatoes - chili pepper - Pecorino Romano D.O.P. - Grana Padano D.O.P."
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PASTA PARMEZZAN",
+        "it": "PASTA PARMEZZAN",
+        "en": "PASTA PARMEZZAN"
+      },
+      "ingredients": {
+        "pl": "borowiki - salsiccia - czosnek - pomidory Pelati - mascarpone - Grana Padano D.O.P. - rozmaryn",
+        "it": "funghi porcini - salsiccia - aglio - pomodori Pelati - mascarpone - Grana Padano D.O.P. - rosmarino",
+        "en": "porcini mushrooms - salsiccia - garlic - Pelati tomatoes - mascarpone - Grana Padano D.O.P. - rosemary"
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPAGHETTI ALLA CARBONARA",
+        "it": "SPAGHETTI ALLA CARBONARA",
+        "en": "SPAGHETTI ALLA CARBONARA"
+      },
+      "ingredients": {
+        "pl": "guanciale - żółtko - czarny pieprz - Pecorino Romano D.O.P. - Grana Padano D.O.P. - rozmaryn",
+        "it": "guanciale - tuorlo d'uovo - pepe nero - Pecorino Romano D.O.P. - Grana Padano D.O.P. - rosmarino",
+        "en": "guanciale - egg yolk - black pepper - Pecorino Romano D.O.P. - Grana Padano D.O.P. - rosemary"
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "ORECCHIETTE CON POMODORINI E RUCOLA",
+        "it": "ORECCHIETTE CON POMODORINI E RUCOLA",
+        "en": "ORECCHIETTE CON POMODORINI E RUCOLA"
+      },
+      "ingredients": {
+        "pl": "makaron muszelki - pomidorki - Pecorino Romano D.O.P - Grana Padano D.O.P - czosnek - rukola",
+        "it": "pasta a conchiglia - pomodorini - Pecorino Romano D.O.P - Grana Padano D.O.P - aglio - rucola",
+        "en": "shell pasta - cherry tomatoes - Pecorino Romano D.O.P - Grana Padano D.O.P - garlic - arugula"
+      },
+      "price": "47,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PACCHERI AL SALMONE",
+        "it": "PACCHERI AL SALMONE",
+        "en": "PACCHERI AL SALMONE"
+      },
+      "ingredients": {
+        "pl": "wędzony łosoś - szalotka - pomidorki - śmietana - pietruszka",
+        "it": "salmone affumicato – scalogno – pomodorini – panna – prezzemolo",
+        "en": "smoked salmon – shallot – cherry tomatoes – cream – parsley"
+      },
+      "price": "50,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "TAGLIATELLE AL RAGÙ",
+        "it": "TAGLIATELLE AL RAGÙ",
+        "en": "TAGLIATELLE AL RAGÙ"
+      },
+      "ingredients": {
+        "pl": "tagliatelle - domowy sos boloński - Grana Padano D.O.P.",
+        "it": "tagliatelle - sugo alla bolognese fatto in casa - Grana Padano D.O.P.",
+        "en": "tagliatelle - homemade Bolognese sauce - Grana Padano D.O.P."
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPAGHETTI AGLIO OLIO E PEPERONCINO",
+        "it": "SPAGHETTI AGLIO OLIO E PEPERONCINO",
+        "en": "SPAGHETTI AGLIO OLIO E PEPERONCINO"
+      },
+      "ingredients": {
+        "pl": "czosnek - oliwa EVO - peperoncino - pietruszka",
+        "it": "aglio - olio EVO - peperoncino - prezzemolo",
+        "en": "garlic - EVO oil - chili pepper - parsley"
+      },
+      "price": "35,-",
+      "icons": [
+        "vegetarian",
+        "spicy"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "LASAGNA SPINACI E GORGONZOLA",
+        "it": "LASAGNA SPINACI E GORGONZOLA",
+        "en": "LASAGNA SPINACI E GORGONZOLA"
+      },
+      "ingredients": {
+        "pl": "szpinak - gorgonzola - beszamel - mozzarella Fior di Latte - Grana Padano D.O.P",
+        "it": "spinaci - gorgonzola - besciamella - mozzarella Fior di Latte - Grana Padano D.O.P",
+        "en": "spinach - gorgonzola- bechamel - mozzarella Fior di Latte - Grana Padano D.O.P"
+      },
+      "price": "45,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "LASAGNA BOLOGNESE",
+        "it": "LASAGNA BOLOGNESE",
+        "en": "LASAGNA BOLOGNESE"
+      },
+      "ingredients": {
+        "pl": "domowy sos boloński - mozzarella Fior di Latte - beszamel - Grana Padano D.O.P",
+        "it": "sugo alla bolognese - mozzarella Fior di Latte - baciamella - Grana Padano D.O.P",
+        "en": " Bolognese sauce - mozzarella Fior di Latte - bechmel - Grana Padano D.O.P"
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "order": 5,
+  "visible": false,
+  "title": {
+    "pl": "SZEF KUCHNI POLECA",
+    "it": "LO CHEF CONSIGLIA",
+    "en": "CHEF'S RECOMMENDATIONS"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "ingredients": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "price": "",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "order": 20,
+  "visible": true,
+  "title": {
+    "pl": "PANINO / POLECANE PROPOZYCJE KANAPEK / NA WAGĘ",
+    "it": "PANINO / PANINI CONSIGLIATI / AL PESO",
+    "en": "PANINO / RECOMMENDED SANDWICHES / BY WEIGHT"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANINO VESUVIO",
+        "it": "PANINO VESUVIO",
+        "en": "PANINO VESUVIO"
+      },
+      "ingredients": {
+        "pl": "focaccia - mozzarella Fior di Latee - lekko pikantne salami - mascarpone - pomidorki - rukola - oliwki Riviera - czerwona cebula",
+        "it": "focaccia - mozzarella Fior di Latte- salame leggermente piccante - mascarpone - pomodorini - rucola - olive Riviera - cipolla rossa",
+        "en": "focaccia - mozzarella Fior di Latte - slightly spicy salami - mascarpone - cherry tomatoes - arugula - Riviera olives - red onion"
+      },
+      "price": "12,- | 100g",
+      "icons": [
+        "spicy"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANINO VEGETARIANO",
+        "it": "PANINO VEGETARIANO",
+        "en": "PANINO VEGETARIANO"
+      },
+      "ingredients": {
+        "pl": "focaccia - mozzarella Fior di Latte- grilowane warzywa - pomidorki - rukola - oregano",
+        "it": "focaccia - mozzarella Fior di Latte - verdure grigliate - pomodorini - rucola - origano",
+        "en": "focaccia - mozzarella Fior di Latte - grilled vegetables - cherry tomatoes -  arugula - oregano"
+      },
+      "price": "12,- | 100g",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANINO CAPRESE",
+        "it": "PANINO CAPRESE",
+        "en": "PANINO CAPRESE"
+      },
+      "ingredients": {
+        "pl": "focaccia - mozzarella Fior di Latte - pomidorki - oregano -bazylia",
+        "it": "focaccia - mozzarella Fior di Latte - pomodorini - origano - basilico",
+        "en": "focaccia - mozzarella Fior di Latte - cherry tomatoes - oregano - basil"
+      },
+      "price": "12,- | 100g",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANINO PARMA",
+        "it": "PANINO PARMA",
+        "en": "PANINO PARMA"
+      },
+      "ingredients": {
+        "pl": "focaccia - mozzarella Fior di Latte - szynka parmeńska - pomidorki - rukola - Grana Padano D.O.P",
+        "it": "focaccia - mozzarella Fior di Latte - prosciutto di Parma - pomodorini - rucola - Grana Padano D.O.P",
+        "en": "focaccia - mozzarella Fior di Latte- Parma ham - cherry tomatoes - arugula - Grana Padano D.O.P"
+      },
+      "price": "13,- | 100g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANINO MORTADELLA",
+        "it": "PANINO MORTADELLA",
+        "en": "PANINO MORTADELLA"
+      },
+      "ingredients": {
+        "pl": "focaccia - pesto bazyliowe - mortadella z pistacją - pomidorki - burrata / straciatella",
+        "it": "focaccia - pesto di basilico - mortadella al pistacchio - pomodorini - burrata / stracciatella",
+        "en": "focaccia - basil pesto - mortadella with pistachio - cherry tomatoes - burrata / stracciatella"
+      },
+      "price": "14,- | 100g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANINO BRESAOLA",
+        "it": "PANINO BRESAOLA",
+        "en": "PANINO BRESAOLA"
+      },
+      "ingredients": {
+        "pl": "focaccia - bresaola - karczoch - pomidorki - rukola - oliwki Riviera - Grana Padano D.O.P",
+        "it": "focaccia - bresaola - carciofo - pomodorini -  rucola - olive Riviera - Grana Padano D.O.P",
+        "en": "focaccia - bresaola - artichoke - cherry tomatoes -  arugula - Riviera olives - Grana Padano D.O.P"
+      },
+      "price": "14,- | 100g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

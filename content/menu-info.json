@@ -1,0 +1,104 @@
+{
+  "note": {
+    "pl": "Wszystkie nasze potrawy przygotowujemy na bieżąco z najwyższej jakości włoskich produktów. Przy dużej ilości zamówień czas oczekiwania na dania moze wynosić 30-45 minut.",
+    "it": "Tutti i nostri piatti sono preparati al momento con ingredienti italiani di altissima qualità. In caso di molti ordini, i tempi di attesa possono arrivare a 30–45 minuti.",
+    "en": "All our dishes are freshly prepared using the highest quality Italian ingredients. During peak times, the waiting time for dishes may be 30–45 minutes."
+  },
+  "glossary": [
+    {
+      "visible": true,
+      "term": "San Daniele",
+      "definition": {
+        "pl": "długodojrzewająca szynka wieprzowa min. 16 miesięcy",
+        "it": "prosciutto di maiale stagionato almeno 16 mesi",
+        "en": "long-aged pork ham (min. 16 months)"
+      }
+    },
+    {
+      "visible": true,
+      "term": "bresaola",
+      "definition": {
+        "pl": "długodojrzewająca polędwica wołowa",
+        "it": "filetto di manzo stagionato",
+        "en": "long-aged cured beef loin"
+      }
+    },
+    {
+      "visible": true,
+      "term": "burrata",
+      "definition": {
+        "pl": "świeża mozarella z rozpływającym się środkiem",
+        "it": "mozzarella fresca con cuore cremoso",
+        "en": "fresh mozzarella with a creamy center"
+      }
+    },
+    {
+      "visible": true,
+      "term": "bufala",
+      "definition": {
+        "pl": "świeża mozarella z mleka bawolego",
+        "it": "mozzarella fresca di latte di bufala",
+        "en": "fresh mozzarella made from buffalo milk"
+      }
+    },
+    {
+      "visible": true,
+      "term": "friarielli",
+      "definition": {
+        "pl": "marynowany brokuł neapolitański",
+        "it": "broccoli napoletani marinati",
+        "en": "marinated Neapolitan broccoli"
+      }
+    },
+    {
+      "visible": true,
+      "term": "gorgonzola",
+      "definition": {
+        "pl": "pleśniowy, miękki, kremowy ser",
+        "it": "formaggio erborinato morbido e cremoso",
+        "en": "soft, creamy blue cheese"
+      }
+    },
+    {
+      "visible": true,
+      "term": "guanciale",
+      "definition": {
+        "pl": "dojrzewający policzek wieprzowy",
+        "it": "guancia di maiale stagionata",
+        "en": "cured pork cheek"
+      }
+    },
+    {
+      "visible": true,
+      "term": "montasio",
+      "definition": {
+        "pl": "łagodny, kremowy ser z mleka krowiego",
+        "it": "formaggio vaccino delicato e cremoso",
+        "en": "mild, creamy cow’s milk cheese"
+      }
+    },
+    {
+      "visible": true,
+      "term": "salsiccia",
+      "definition": {
+        "pl": "świeża włoska kiełbaska z wieprzowiny",
+        "it": "salsiccia fresca di maiale italiana",
+        "en": "fresh Italian pork sausage"
+      }
+    },
+    {
+      "visible": true,
+      "term": "scamorza affumicata",
+      "definition": {
+        "pl": "wędzony ser z mleka krowiego",
+        "it": "formaggio affumicato a base di latte vaccino",
+        "en": "smoked cow’s milk cheese"
+      }
+    }
+  ],
+  "allergenNote": {
+    "pl": "- Lista alergenów dostępna u obsługi -",
+    "it": "- Elenco allergeni disponibile presso il personale -",
+    "en": "- Allergen list available from the staff -"
+  }
+}

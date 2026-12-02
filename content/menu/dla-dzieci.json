@@ -1,0 +1,90 @@
+{
+  "order": 110,
+  "visible": true,
+  "title": {
+    "pl": "DLA DZIECI",
+    "it": "PER BAMBINI",
+    "en": "FOR CHILDREN"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPAGHETTI ROSSI",
+        "it": "SPAGHETTI ROSSI",
+        "en": "SPAGHETTI ROSSI"
+      },
+      "ingredients": {
+        "pl": "spaghetti - pomidory San Marzano D.O.P - ser Grana Padano D.O.P",
+        "it": "spaghetti - pomodorini San Marzano D.O.P - formaggio Grana Padano D.O.P",
+        "en": "spaghetti - San Marzano D.O.P tomatoes - Grana Padano D.O.P cheese"
+      },
+      "price": "20,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "TORTELLINI AL RAGÙ",
+        "it": "TORTELLINI AL RAGÙ",
+        "en": "TORTELLINI AL RAGÙ"
+      },
+      "ingredients": {
+        "pl": "ręcznie robione tortellini - domowy sos boloński - Grana Padano D.O.P.",
+        "it": "tortellini fatti a mano - sugo alla bolognese fatto in casa - Grana Padano D.O.P.",
+        "en": "handmade tortellini - homemade Bolognese sauce - Grana Padano D.O.P."
+      },
+      "price": "25,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "GNOCCHI IN BIANCO",
+        "it": "GNOCCHI IN BIANCO",
+        "en": "GNOCCHI IN BIANCO"
+      },
+      "ingredients": {
+        "pl": "ziemniaczane kluseczki - masło - Grana Padano D.O.P",
+        "it": "gnocchi di patate - burro - Grana Padano D.O.P",
+        "en": "potato dumplings - butter - Grana Padano D.O.P"
+      },
+      "price": "20,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PASTA IN BIANCO",
+        "it": "PASTA IN BIANCO",
+        "en": "PASTA IN BIANCO"
+      },
+      "ingredients": {
+        "pl": "makaron - oliwa EVO - Grana Padano D.O.P.",
+        "it": "pasta - olio EVO - Grana Padano D.O.P.",
+        "en": "pasta - EVO oil - Grana Padano D.O.P."
+      },
+      "price": "20,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

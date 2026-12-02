@@ -1,12 +1,39 @@
 ## Jak utworzyć menu (strony menu PL/EN/IT)
 
-Strony menu (`menu.html`, `en/menu.html`, `it/menu.html`) powstają z `scripts/TemplateBuilder` (dane w `data.json`, szablony `template_*.html`) przy każdym buildzie strony. Zmień dane lub szablon i wykonaj w katalogu głównym repozytorium:
+Strony menu (`menu.html`, `en/menu.html`, `it/menu.html`) powstają z `scripts/TemplateBuilder` przy każdym buildzie strony: dania i sekcje z `content/menu/*.json` (jeden plik na sekcję), informacje pod menu (tekst, słownik, alergeny) z `content/menu-info.json`, układ z szablonów `template_*.html` (znaczniki `{{menu}}`, `{{menu-note}}`, `{{menu-legend}}`, `{{menu-allergens}}`). Dane edytuje klient w panelu (kolekcje „Menu – sekcje i dania” i „Menu – informacje pod menu”), a nowa sekcja to nowy plik w `content/menu/` bez zmian w kodzie. Zmień dane lub szablon i wykonaj w katalogu głównym repozytorium:
 
 ```bash
 npm ci            # tylko za pierwszym razem
 npm run build     # wynik w dist/ (dodaj -- --skip-images, aby pominąć konwersję zdjęć)
 npm run serve     # podgląd: http://localhost:8080
 ```
+
+### Format `content/menu/*.json`
+
+```json
+{
+  "order": 10,
+  "visible": true,
+  "title": { "pl": "", "it": "", "en": "" },
+  "description": { "pl": "", "it": "", "en": "" },
+  "dishes": [
+    {
+      "visible": true,
+      "name": { "pl": "", "it": "", "en": "" },
+      "ingredients": { "pl": "", "it": "", "en": "" },
+      "price": "12,- | 100g",
+      "icons": ["vegetarian", "spicy"],
+      "tags": ["new", "recommended", "gluten-free", "seasonal", "meat-free"],
+      "variants": [ { "...": "te same pola co danie, bez kolejnych wariantów" } ]
+    }
+  ]
+}
+```
+
+- Sekcje są sortowane rosnąco wg `order` (potem wg nazwy pliku). `visible: false` (sekcja, danie, wariant) pomija element w HTML, dane zostają.
+- Walidacja jest miękka: build się nie przerywa, a braki (tłumaczenie tytułu, opisu, nazwy, składników, definicji, cena, sekcja bez widocznych dań, nieznana ikona lub tag, brak `order`) kończą się ostrzeżeniem w logu (w GitHub Actions jako `::warning::`). Błąd twardy tylko dla niepoprawnego JSON-a lub złego typu pola. Opis sekcji pusty (lub same spacje) w danym języku nie daje elementu `<p>`. Brak nazwy dania w jednym języku → nazwa z innego języka (pl, it, en); brak nazwy w ogóle → wiersz „dopisek” (opis i cena).
+- Teksty są escapowane (`<`, `>`); encje (`&amp;`) działają, goły `&` zostaje bez zmian.
+- Tłumaczenia tagów i ikon (legenda pod menu) są w kodzie: `scripts/TemplateBuilder/menu-data.js` (tagi) i `menu-render.js` (legenda). Nowy tag: dopisz go tam oraz w opcjach pola `tags` w `src/zarzadzanie/config.yml`.
 
 Wyniku nie trzeba commitować: `dist/` jest w `.gitignore`, a wdrożenie buduje stronę w CI. Czy menu jest widoczne na stronie, zależy od ustawienia `menuMode` w `content/settings.json` (zob. [README](../README.md)).
 

@@ -110,7 +110,7 @@ async function build({ root = REPO, skipImages = false } = {}) {
   if (!skipImages) await require("../images/convert.js").convertGallery({});
   const dist = prepareDist(root);
   copySrc(srcDir, dist);
-  buildMenuPages(dist);
+  buildMenuPages(dist, { contentDir: path.join(root, "content"), warn });
   require("../images/render-gallery.js").renderGallery({ root: dist });
   processPages(dist, settings, menu);
   const swa = buildSwaConfig({ siteEnabled: settings.siteEnabled, menuMode: menu.mode, pdfUrl: menu.pdfUrl });

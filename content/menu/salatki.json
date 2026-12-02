@@ -1,0 +1,107 @@
+{
+  "order": 30,
+  "visible": true,
+  "title": {
+    "pl": "SAŁATKI",
+    "it": "INSALATE",
+    "en": "SALADS"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "INSALATA BRESAOLA",
+        "it": "INSALATA BRESAOLA",
+        "en": "INSALATA BRESAOLA"
+      },
+      "ingredients": {
+        "pl": "sałata - rukola - bresaola - burrata lub bufala D.O.P. - oliwki Riviera - pomidorki - zest z cytryny - focaccia",
+        "it": "lattuga - rucola - bresaola - burrata o bufala D.O.P. - olive Riviera - pomodorini - scorza di limone - focaccia",
+        "en": "lettuce - arugula - bresaola - burrata or bufala D.O.P. - Riviera olives - cherry tomatoes - lemon zest - focaccia"
+      },
+      "price": "49,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "INSALATA CAPRESE",
+        "it": "INSALATA CAPRESE",
+        "en": "INSALATA CAPRESE"
+      },
+      "ingredients": {
+        "pl": "pomidory - mozzarella Fior di Latte lub bufala D.O.P. - oregano - bazylia - focaccia",
+        "it": "pomodori - mozzarella Fior di Latte o bufala D.O.P. - origano - basilico - focaccia",
+        "en": "tomatoes - mozzarella Fior di Latte or bufala D.O.P. - oregano - basil - focaccia"
+      },
+      "price": "38,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "INSALATA CON TONNO",
+        "it": "INSALATA CON TONNO",
+        "en": "INSALATA CON TONNO"
+      },
+      "ingredients": {
+        "pl": "sałata - tuńczyk - jajko - mozzarella Fior di Latte - kukurydza - pomidor - czerwona cebula - focaccia",
+        "it": "lattuga - tonno - uovo - mozzarella Fior di Latte - mais - pomodoro - cipolla rossa - focaccia",
+        "en": "lettuce - tuna - egg - mozzarella Fior di Latte - corn - tomato - red onion - focaccia"
+      },
+      "price": "42,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "INSALATA GORGONZOLA NOCI E PERE",
+        "it": "INSALATA GORGONZOLA NOCI E PERE",
+        "en": "INSALATA GORGONZOLA NOCI E PERE"
+      },
+      "ingredients": {
+        "pl": "rukola - gorgonzola - karmelizowane orzechy włoskie - gruszka - miód - focaccia",
+        "it": "rucola - gorgonzola - noci caramellati - pera - miele - focaccia",
+        "en": "arugula - gorgonzola - caramelized walnuts - pear - honey - focaccia"
+      },
+      "price": "42,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "INSALATA GRECA",
+        "it": "INSALATA GRECA",
+        "en": "INSALATA GRECA"
+      },
+      "ingredients": {
+        "pl": "pomidor - ogórek - czerwona cebula - ser feta - oliwki Riviera - oliwki zielone - oregano - oliwa EVO - focaccia",
+        "it": "pomodoro - cetriolo - cipolla rossa - formaggio feta - olive Riviera - olive verdi - origano - olio EVO - focaccia",
+        "en": "tomato - cucumber - red onion - feta cheese - Riviera olives - green olives - oregano - EVO oil - focaccia"
+      },
+      "price": "40,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

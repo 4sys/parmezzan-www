@@ -1,0 +1,152 @@
+{
+  "order": 100,
+  "visible": true,
+  "title": {
+    "pl": "DESERY",
+    "it": "DOLCI",
+    "en": "DESSERTS"
+  },
+  "description": {
+    "pl": "więcej deserów w naszej gablotce",
+    "it": "piu dolci nella nostra vetrina",
+    "en": "more desserts in our display case"
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "CANNOLO SICILIANO",
+        "it": "CANNOLO SICILIANO",
+        "en": "CANNOLO SICILIANO"
+      },
+      "ingredients": {
+        "pl": "chrupiąca rurka - owcza słodka ricotta z Sycyli - pistację di Bronte",
+        "it": "cannolo croccante - ricotta dolce di pecora dalla Sicilia - pistacchi di Bronte",
+        "en": "crispy pastry tube - sweet sheep's ricotta from Sicily - Bronte pistachios"
+      },
+      "price": "18,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "TIRAMISU DELLA CASA",
+        "it": "TIRAMISU DELLA CASA",
+        "en": "TIRAMISU DELLA CASA"
+      },
+      "ingredients": {
+        "pl": "domowe tiramisu",
+        "it": "tiramisu fatto in casa",
+        "en": "homemade tiramisu"
+      },
+      "price": "22,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "TIRAMISU AL PISTACCHIO DI BRONTE",
+        "it": "TIRAMISU AL PISTACCHIO DI BRONTE",
+        "en": "TIRAMISU AL PISTACCHIO DI BRONTE"
+      },
+      "ingredients": {
+        "pl": "domowe tiramisu - krem pistacjowy - pistacje di Bronte - kakao",
+        "it": "tiramisu fatto in casa - crema al pistacchio - pistacchi di Bronte - cocoa",
+        "en": "homemade tiramisu - pistachio cream - Bronte pistachios - cocoa"
+      },
+      "price": "30,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "PANNA COTTA",
+        "it": "PANNA COTTA",
+        "en": "PANNA COTTA"
+      },
+      "ingredients": {
+        "pl": "deser śmietankowy - mus malinowy - wanilia",
+        "it": "dessert alla panna - mousse di lamponi - vaniglia",
+        "en": "cream dessert - raspberry mousse - vanilla"
+      },
+      "price": "18,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CHEESECAKE CON CIOCCIOLATO BIANCO E PISTACCHIO",
+        "it": "CHEESECAKE CON CIOCCIOLATO BIANCO E PISTACCHIO",
+        "en": "CHEESECAKE CON CIOCCIOLATO BIANCO E PISTACCHIO"
+      },
+      "ingredients": {
+        "pl": "kremowy sernik z białą czekoladą - polewa pistacjowa",
+        "it": "cheesecake cremosa con copertura al cioccolato - glassa e pistacchio",
+        "en": "creamy cheesecake with white chocolate - pistachio topping"
+      },
+      "price": "27,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CROISSANT CON CREMA AL PISTACCHIO",
+        "it": "CROISSANT CON CREMA AL PISTACCHIO",
+        "en": "CROISSANT CON CREMA AL PISTACCHIO"
+      },
+      "ingredients": {
+        "pl": "maślany croissant - krem pistacjowy",
+        "it": "croissant al burro - crema al pistacchio",
+        "en": "butter croissant - pistachio cream"
+      },
+      "price": "17,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CROISSANT Z NADZIENIEM",
+        "it": "CROISSANT Z NADZIENIEM",
+        "en": "CROISSANT Z NADZIENIEM"
+      },
+      "ingredients": {
+        "pl": "malina/ orzech - czekolada/ krem cytrynowy",
+        "it": "lampone/ noce - ciocolato/ crema al limone",
+        "en": "raspberry/ nut - chocolate/ lemon cream"
+      },
+      "price": "8.5-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CROISSANT",
+        "it": "CROISSANT",
+        "en": "CROISSANT"
+      },
+      "ingredients": {
+        "pl": "maślany croissant",
+        "it": "croissant al burro",
+        "en": "butter croissant"
+      },
+      "price": "7.5-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

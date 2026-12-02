@@ -1,0 +1,88 @@
+{
+  "order": 10,
+  "visible": true,
+  "title": {
+    "pl": "PIZZA AL TAGLIO / PIZZA NA KAWAŁKI NA WAGĘ",
+    "it": "PIZZA AL TAGLIO / PIZZA AL PESO",
+    "en": "PIZZA AL TAGLIO / PIZZA BY WEIGHT"
+  },
+  "description": {
+    "pl": "NASZA SPECJALNOŚĆ",
+    "it": "LA NOSTRA SPECIALITÀ",
+    "en": "OUR SPECIALTY"
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "MARGHERITA",
+        "it": "MARGHERITA",
+        "en": "MARGHERITA"
+      },
+      "ingredients": {
+        "pl": "Pomidory San Marzano D.O.P - mozzarella - Grana Padano D.O.P. - bazylia",
+        "it": "pomodori San Marzano D.O.P - mozzarella - Grana Padano D.O.P. - basilico",
+        "en": "San Marzano D.O.P tomatoes - mozzarella - Grana Padano D.O.P. - basil"
+      },
+      "price": "11,- | 100g",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "FARCITA",
+        "it": "FARCITA",
+        "en": "FARCITA"
+      },
+      "ingredients": {
+        "pl": "pomidory San Marzano D.O.P - mozzarella - oraz wybrane dodatki z naszej gabloty",
+        "it": "pomodori San Marzano D.O.P - mozzarella - basilico - e i tuoi condimenti",
+        "en": "San Marzano D.O.P tomatoes - mozzarella - and your own toppings"
+      },
+      "price": "12,- | 100g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "FOCACCIA",
+        "it": "FOCACCIA",
+        "en": "FOCACCIA"
+      },
+      "ingredients": {
+        "pl": "włoskie pieczywo z dodatkiem oliwy",
+        "it": "pane italiano con olio d'oliva",
+        "en": "Italian bread with olive oil"
+      },
+      "price": "9,- | 100g",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPECIALE",
+        "it": "SPECIALE",
+        "en": "SPECIALE"
+      },
+      "ingredients": {
+        "pl": "wybrane dodatki premium",
+        "it": "i tuoi condimenti premium",
+        "en": "your own premium toppings"
+      },
+      "price": "13,- | 100g",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}
