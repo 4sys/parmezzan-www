@@ -106,6 +106,7 @@ collections:
                   - { name: pl, label: Polski, widget: string, required: false, hint: 'np. Poniedziałek - Środa', pattern: ['^.{0,60}$', 'Maks. 60 znaków'] }
                   - { name: it, label: Włoski, widget: string, required: false, hint: 'np. Lunedì - Mercoledì', pattern: ['^.{0,60}$', 'Maks. 60 znaków'] }
                   - { name: en, label: Angielski, widget: string, required: false, hint: 'np. Monday - Wednesday', pattern: ['^.{0,60}$', 'Maks. 60 znaków'] }
+              - { name: closed, label: Zamknięte, widget: boolean, default: false, hint: 'Zaznacz, jeśli restauracja jest w te dni zamknięta — zamiast godzin pokaże się „Zamknięte” (godziny od/do są wtedy pomijane).' }
               - { name: from, label: Od, widget: string, required: false, hint: 'GG:MM, np. 11:00', pattern: ['^$|^([01]\d|2[0-3]):[0-5]\d$', 'Format GG:MM, np. 09:00'] }
               - { name: to, label: Do, widget: string, required: false, hint: 'GG:MM, np. 19:00', pattern: ['^$|^([01]\d|2[0-3]):[0-5]\d$', 'Format GG:MM, np. 21:30'] }
 

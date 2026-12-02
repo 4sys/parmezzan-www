@@ -41,7 +41,7 @@ npm run images   # konwersja oryginałów galerii (PRZ-5, oryginały poza repo),
 | `menuMode` | `hidden` (domyślnie) / `website` / `pdf` | `hidden`: brak linku „Menu" i przycisku w hero, 302 z `/menu(.html)`, `/en/menu(.html)`, `/it/menu(.html)` na stronę główną języka, brak w sitemapie. `website`: link i przycisk do `menu.html`, strony menu w sitemapie. `pdf`: link i przycisk otwierają PDF w nowej karcie, strony menu 302 na PDF |
 | `menuPdf` | `""` lub `/assets/menu/<plik>.pdf`, do 10 MB | `pdf` bez pliku działa jak `website` i daje ostrzeżenie w logu builda |
 | `showOpeningHours` | bool (`false`) | pokazuje kolumnę godzin otwarcia w stopce (strony główne i menu) |
-| `openingHours` | lista 4 wierszy `{days:{pl,it,en}, from, to}`, godziny `GG:MM` | renderowane są tylko wiersze z dniami PL i obiema godzinami; pusty wiersz pomijany, niepełny pomijany z ostrzeżeniem, brak dni IT/EN → tekst PL z ostrzeżeniem; EN w formacie 11AM - 9:30PM. Brak wypełnionych wierszy → kolumna ukryta |
+| `openingHours` | lista 4 wierszy `{days:{pl,it,en}, closed, from, to}`, godziny `GG:MM` | `closed: true` → zamiast godzin „Zamknięte”/„Chiuso”/„Closed” (godziny ignorowane, wymagane tylko dni PL); poza tym renderowane są tylko wiersze z dniami PL i obiema godzinami; pusty wiersz pomijany, niepełny pomijany z ostrzeżeniem, brak dni IT/EN → tekst PL z ostrzeżeniem; EN w formacie 11AM - 9:30PM. Brak wypełnionych wierszy → kolumna ukryta |
 
 503 dla trybu wyłączenia jest niemożliwe w SWA przy rewrite (wymagałoby Azure Front Door), stąd 302.
 

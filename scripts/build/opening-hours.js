@@ -9,6 +9,7 @@ const LANGS = ["pl", "it", "en"];
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MAX_DAYS = 60;
 const HEADINGS = Object.freeze({ pl: "Godziny otwarcia", it: "Orari di apertura", en: "Opening hours" });
+const CLOSED = Object.freeze({ pl: "Zamknięte", it: "Chiuso", en: "Closed" });
 
 const text = (value) => (typeof value === "string" ? value.trim() : "");
 
@@ -18,10 +19,14 @@ function normalizeRow(row, index) {
     throw new Error(`Ustawienie "${label}" musi być obiektem.`);
   }
   const days = row.days && typeof row.days === "object" ? row.days : {};
+  const closed = row.closed === undefined ? false : row.closed;
+  if (typeof closed !== "boolean") throw new Error(`Ustawienie "${label}.closed" musi być wartością true lub false.`);
   const normalized = {
     days: Object.freeze(Object.fromEntries(LANGS.map((l) => [l, text(days[l])]))),
-    from: text(row.from),
-    to: text(row.to),
+    // Dzień zamknięty: godziny są ignorowane (nie są też walidowane).
+    from: closed ? "" : text(row.from),
+    to: closed ? "" : text(row.to),
+    closed,
   };
   LANGS.forEach((l) => {
     if (normalized.days[l].length > MAX_DAYS) {
@@ -46,7 +51,7 @@ function normalizeOpeningHours(raw) {
   return Object.freeze(raw.map(normalizeRow));
 }
 
-const isBlank = (row) => !row.from && !row.to && LANGS.every((l) => !row.days[l]);
+const isBlank = (row) => !row.closed && !row.from && !row.to && LANGS.every((l) => !row.days[l]);
 
 /**
  * Wiersze do pokazania: wypełnione dni (PL) i obie godziny. Brak tłumaczenia dni → tekst PL.
@@ -58,7 +63,11 @@ function visibleRows(rows) {
   rows.forEach((row, index) => {
     if (isBlank(row)) return;
     const n = index + 1;
-    if (!row.days.pl || !row.from || !row.to) {
+    if (row.closed && !row.days.pl) {
+      warnings.push(`Godziny otwarcia: wiersz ${n} jest oznaczony jako zamknięty, ale nie ma dni PL — pominięty.`);
+      return;
+    }
+    if (!row.closed && (!row.days.pl || !row.from || !row.to)) {
       warnings.push(`Godziny otwarcia: wiersz ${n} jest niepełny (wymagane dni PL oraz godziny od i do) — pominięty.`);
       return;
     }
@@ -69,7 +78,7 @@ function visibleRows(rows) {
         days[l] = days.pl;
       }
     });
-    visible.push(Object.freeze({ days: Object.freeze(days), from: row.from, to: row.to }));
+    visible.push(Object.freeze({ days: Object.freeze(days), from: row.from, to: row.to, closed: row.closed }));
   });
   return { rows: visible, warnings };
 }
@@ -93,7 +102,7 @@ function renderOpeningHours(rows, lang, { indent = "", eol = "\n" } = {}) {
     ...rows.flatMap((row) => [
       '    <div class="flex w-full justify-between gap-3">',
       `      <p>${escapeHtml(row.days[lang])}</p>`,
-      `      <p>${formatTime(row.from, lang)} - ${formatTime(row.to, lang)}</p>`,
+      `      <p>${row.closed ? CLOSED[lang] : `${formatTime(row.from, lang)} - ${formatTime(row.to, lang)}`}</p>`,
       "    </div>",
     ]),
     "  </div>",

@@ -91,3 +91,32 @@ test("openingHoursAction: zachowuje wcięcie i CRLF bloku", () => {
   assert.ok(out.includes("\r\n        <div>\r\n          <h4"));
   assert.ok(!/[^\r]\n/.test(out));
 });
+
+const closedRow = (from, to, pl = "Poniedziałek") => ({ ...row(pl, "Lunedì", "Monday", from, to), closed: true });
+
+test("closed: z pustymi godzinami → „Zamknięte” / „Chiuso” / „Closed”", () => {
+  const raw = [closedRow("", "")];
+  assert.match(rendered(raw, "pl"), /<p>Poniedziałek<\/p>\n\s*<p>Zamknięte<\/p>/);
+  assert.match(rendered(raw, "it"), /<p>Lunedì<\/p>\n\s*<p>Chiuso<\/p>/);
+  assert.match(rendered(raw, "en"), /<p>Monday<\/p>\n\s*<p>Closed<\/p>/);
+  assert.deepStrictEqual(visibleRows(normalizeOpeningHours(raw)).warnings, []);
+});
+
+test("closed: wpisane (nawet błędne) godziny są ignorowane", () => {
+  const html = rendered([closedRow("11:00", "19:00"), closedRow("9:00", "abc", "Wtorek")], "pl");
+  assert.strictEqual(countRows(html), 2);
+  assert.ok(!html.includes("11:00") && !html.includes("abc"));
+});
+
+test("closed bez dni → pominięty z ostrzeżeniem", () => {
+  const { rows, warnings } = visibleRows(normalizeOpeningHours([closedRow("", "", ""), DEFAULT[0]]));
+  assert.strictEqual(rows.length, 1);
+  assert.match(warnings[0], /wiersz 1 .*zamknięty.*pominięty/);
+});
+
+test("closed: musi być wartością logiczną; closed=false działa jak dotąd", () => {
+  assert.throws(() => normalizeOpeningHours([{ ...DEFAULT[0], closed: "tak" }]), /closed/);
+  const withFalse = DEFAULT.map((r) => ({ ...r, closed: false }));
+  assert.strictEqual(rendered(withFalse, "pl"), rendered(DEFAULT, "pl"));
+  assert.throws(() => normalizeOpeningHours([{ ...DEFAULT[0], from: "9:00", closed: false }]), /GG:MM/);
+});
