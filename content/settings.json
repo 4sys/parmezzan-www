@@ -41,11 +41,11 @@
     },
     {
       "days": {
-        "pl": "",
-        "it": "",
-        "en": ""
+        "pl": ".",
+        "it": ".",
+        "en": "."
       },
-      "closed": false,
+      "closed": true,
       "from": "",
       "to": ""
     }
