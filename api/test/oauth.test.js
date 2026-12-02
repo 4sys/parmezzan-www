@@ -11,8 +11,12 @@ const {
   STATE_COOKIE,
 } = require('../src/oauth');
 
-const ENV = Object.freeze({ GITHUB_CLIENT_ID: 'client-id', GITHUB_CLIENT_SECRET: 'client-secret' });
 const BASE = 'https://parmezzan.pl';
+const ENV = Object.freeze({
+  GITHUB_CLIENT_ID: 'client-id',
+  GITHUB_CLIENT_SECRET: 'client-secret',
+  OAUTH_BASE_URL: BASE,
+});
 
 function authRequest(query, env = ENV) {
   return handleAuth({ url: `${BASE}/api/auth?${query}`, headers: new Headers(), env });
@@ -69,11 +73,56 @@ test('auth: brak konfiguracji daje 500 bez szczegółów', () => {
   assert.ok(response.body.includes('CONFIG_MISSING'));
 });
 
-test('auth: OAUTH_BASE_URL nadpisuje adres callbacku', () => {
+test('auth: redirect_uri pochodzi z OAUTH_BASE_URL, a nie z nagłówków żądania', () => {
   const env = { ...ENV, OAUTH_BASE_URL: 'https://example.org/' };
-  const response = authRequest('provider=github', env);
+  const headers = new Headers({ 'x-forwarded-host': 'evil.example.net', 'x-forwarded-proto': 'https' });
+  const response = handleAuth({ url: 'https://app.azurewebsites.net/api/auth?provider=github', headers, env });
   const location = new URL(response.headers.Location);
   assert.equal(location.searchParams.get('redirect_uri'), 'https://example.org/api/callback');
+});
+
+test('auth: brak OAUTH_BASE_URL daje CONFIG_MISSING zamiast fallbacku na nagłówki', () => {
+  const { OAUTH_BASE_URL, ...env } = ENV;
+  for (const value of [undefined, '', '   ']) {
+    const response = authRequest('provider=github', value === undefined ? env : { ...env, OAUTH_BASE_URL: value });
+    assert.equal(response.status, 500);
+    assert.ok(response.body.includes('CONFIG_MISSING'));
+  }
+});
+
+test('callback: brak OAUTH_BASE_URL daje CONFIG_MISSING przed wymianą kodu', async () => {
+  const { OAUTH_BASE_URL, ...env } = ENV;
+  const calls = [];
+  const response = await callback({
+    query: 'code=abc&state=abc',
+    cookie: `${STATE_COOKIE}=abc`,
+    fetchImpl: fakeFetch({ body: {} }, calls),
+    env,
+  });
+  assert.equal(response.status, 500);
+  assert.ok(response.body.includes('CONFIG_MISSING'));
+  assert.equal(calls.length, 0);
+});
+
+test('callback: wymiana kodu używa OAUTH_BASE_URL, a nie hosta żądania', async () => {
+  const env = { ...ENV, OAUTH_BASE_URL: 'https://example.org' };
+  const calls = [];
+  const response = await handleCallback({
+    url: 'https://app.azurewebsites.net/api/callback?code=abc&state=abc',
+    headers: new Headers({ cookie: `${STATE_COOKIE}=abc`, 'x-forwarded-host': 'evil.example.net' }),
+    env,
+    fetchImpl: fakeFetch({ body: { access_token: 'tok' } }, calls),
+  });
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 1);
+  assert.equal(JSON.parse(calls[0].init.body).redirect_uri, 'https://example.org/api/callback');
+});
+
+test('readConfig: OAUTH_BASE_URL wymagany, https i normalizowany do originu', () => {
+  assert.equal(readConfig({ ...ENV, OAUTH_BASE_URL: 'https://parmezzan.pl/' }).baseUrl, 'https://parmezzan.pl');
+  assert.throws(() => readConfig({ ...ENV, OAUTH_BASE_URL: 'http://parmezzan.pl' }), /https/);
+  assert.throws(() => readConfig({ ...ENV, OAUTH_BASE_URL: 'nie-adres' }));
+  assert.throws(() => readConfig({ GITHUB_CLIENT_ID: 'a', GITHUB_CLIENT_SECRET: 'b' }), /konfiguracji/);
 });
 
 test('normalizeScope: domyślnie repo, odrzuca nieznane i bez repo', () => {
