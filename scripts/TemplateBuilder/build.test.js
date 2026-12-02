@@ -133,6 +133,12 @@ test("brak tłumaczenia nazwy: użyta nazwa z innego języka; brak nazwy w ogól
   assert.match(html.pl, /<div class="font-medium flex gap-1">/);
 });
 
+test("brak tłumaczenia tytułu sekcji: tytuł z innego języka zamiast pustego nagłówka", () => {
+  const { html, warnings } = buildWith({ "a.json": sectionRaw({ title: tr("TYLKO PL", "", "") }) });
+  assert.match(html.en, /gap-2">TYLKO PL<\/p>/);
+  assert.ok(warnings.some((w) => /Tytuł.*IT, EN/.test(w)));
+});
+
 test("legenda ikon: pusty słownik = sama legenda, bez separatora; z pozycjami — separator „|”", () => {
   const legend = { glossary: [] };
   assert.doesNotMatch(legendHtml(legend, "pl"), /\|/);

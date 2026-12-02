@@ -37,7 +37,7 @@ Otwórz „Menu – sekcje i dania". Każda sekcja menu (np. „PIZZA AL TAGLIO"
 W sekcji ustawiasz:
 - **Kolejność**: liczba całkowita. Mniejsza liczba = wyżej w menu. Sekcje mają numery 10, 20, 30…, więc nową można wstawić pomiędzy (np. 15). Lista wpisów jest posortowana wg kolejności.
 - **Widoczna**: wyłączenie ukrywa całą sekcję na stronie, ale dane zostają (można ją później włączyć).
-- **Tytuł sekcji** (PL / IT / EN).
+- **Tytuł sekcji** (PL / IT / EN). Jeśli tytuł jest wpisany tylko w jednym języku, w pozostałych zostanie pokazany ten sam tytuł.
 - **Opis sekcji** (PL / IT / EN): krótki dopisek pod tytułem, np. „makarony jajeczne – dostępne od wtorku do niedzieli". Opis jest opcjonalny: pusty (w danym języku) nie pojawia się na stronie.
 - **Dania**: lista dań. Dodajesz, usuwasz i przeciągasz je, aby zmienić kolejność.
 
@@ -50,12 +50,12 @@ W daniu ustawiasz:
 - **Tagi**: zaznacz dowolne z listy: Nowość, Polecane, Bez glutenu, Sezonowe, Bez mięsa. Tłumaczenia są automatyczne (np. NOWOŚĆ / NOVITÀ / NEW) i pokazują się obok nazwy dania.
 - **Warianty**: podpozycje dania (np. porcja dla 1 i 2 osób), pokazywane pod daniem z wcięciem. Mają te same pola co danie (poza kolejnymi wariantami) i też można je ukrywać, usuwać i przeciągać.
 
-Na stronie pomijane są: ukryte sekcje i dania, puste dania (bez nazwy, opisu i ceny) oraz sekcje bez widocznych dań. Kod HTML w tekstach nie działa (znaki `<` i `>` są pokazywane dosłownie).
+Na stronie pomijane są: ukryte sekcje i dania, puste dania (bez nazwy, opisu i ceny) oraz sekcje bez widocznych dań. Kod HTML w tekstach nie działa (znaki `<` i `>` są pokazywane dosłownie); zwykły znak `&` (np. „COTTO & FUNGHI") działa normalnie.
 
 ### Dodanie nowej sekcji (np. „Szef kuchni poleca")
 
 1. W „Menu – sekcje i dania" kliknij „Nowy wpis".
-2. Wpisz tytuł (PL / IT / EN) i ustaw „Kolejność" (np. 5, aby sekcja była na samym początku, przed „PIZZA AL TAGLIO"; domyślnie 1000 = na końcu).
+2. Wpisz tytuł (PL / IT / EN; nazwa pliku powstaje z tytułu po polsku i nie zmienia się przy późniejszej zmianie tytułu — dwie sekcje o tym samym tytule dostaną kolejne numery w nazwie, co nie szkodzi) i ustaw „Kolejność" (np. 5, aby sekcja była na samym początku, przed „PIZZA AL TAGLIO"; domyślnie 1000 = na końcu).
 3. Dodaj dania, zapisz, obejrzyj podgląd i opublikuj (patrz „Zapis, podgląd, publikacja"). Nie trzeba nic zmieniać w kodzie, sekcja wygląda tak samo jak pozostałe i pojawia się we wszystkich trzech językach.
 
 Sekcja „SZEF KUCHNI POLECA / LO CHEF CONSIGLIA / CHEF'S RECOMMENDATIONS" jest już przygotowana, ale **ukryta** (wyłączone „Widoczna") i ma jedno puste danie. Aby ją uruchomić: otwórz wpis „SZEF KUCHNI POLECA", wypełnij danie (dodaj kolejne w razie potrzeby), opcjonalnie wpisz opis sekcji, włącz „Widoczna" i opublikuj.

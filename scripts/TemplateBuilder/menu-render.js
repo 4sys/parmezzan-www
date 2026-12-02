@@ -21,11 +21,11 @@ const iconHtml = (icon) =>
 
 const tagHtml = (tag, lang) => `<span class="text-primary whitespace-nowrap">${TAGS[tag][lang]}</span>`;
 
-/** Nazwa dania w języku; brak tłumaczenia -> pierwsza dostępna (pl, it, en). */
-const dishName = (dish, lang) => [lang, "pl", "it", "en"].map((l) => dish.name[l]).find((n) => !isBlank(n)) || "";
+/** Tekst w języku; brak tłumaczenia -> pierwsza dostępna (pl, it, en). Dotyczy nazw dań i tytułów sekcji. */
+const withFallback = (tr, lang) => [lang, "pl", "it", "en"].map((l) => tr[l]).find((n) => !isBlank(n)) || "";
 
 const dishHtml = (dish, lang, isSubDish = false) => {
-  const name = dishName(dish, lang);
+  const name = withFallback(dish.name, lang);
   const ingredients = esc(dish.ingredients[lang]);
   const icons = dish.icons.map(iconHtml).join("");
   const tags = dish.tags.map((tag) => tagHtml(tag, lang)).join("");
@@ -70,7 +70,7 @@ const sectionHtml = (section, lang, sectionCount) => {
   return `
     <div class="hs-accordion active mt-12" id="hs-heading-${sectionCount}">
       <button class="menu-section hs-accordion-toggle group w-full transition relative pr-8" aria-expanded="true" aria-controls="hs-collapse-${sectionCount}" style="opacity: 0;">
-        <p class="text-primary/90 font-normal text-2xl italic text-left transition-colors ease-in-out duration-500 font-sansita flex items-center gap-2">${esc(section.title[lang])}</p>
+        <p class="text-primary/90 font-normal text-2xl italic text-left transition-colors ease-in-out duration-500 font-sansita flex items-center gap-2">${esc(withFallback(section.title, lang))}</p>
         ${isBlank(description) ? "" : `<p class="text-primary/70 text-left">${esc(description)}</p>`}
         <svg class="hs-accordion-active:hidden block shrink-0 size-5 text-primary absolute right-0 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         <svg class="hs-accordion-active:block hidden shrink-0 size-5 text-primary absolute right-0 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg>
