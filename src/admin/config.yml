@@ -124,6 +124,8 @@ collections:
             label_singular: Zdjęcie
             widget: list
             min: 1
+            # Duplikat skopiowałby ukryte pole name (identyfikator musi być unikalny).
+            allow_duplicate: false
             summary: '{{fields.alt.pl}}'
             thumbnail: image
             fields:
