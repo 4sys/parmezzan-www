@@ -7,7 +7,7 @@
   },
   "menuMode": "hidden",
   "menuPdf": "",
-  "showOpeningHours": false,
+  "showOpeningHours": true,
   "openingHours": [
     {
       "days": {
