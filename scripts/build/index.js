@@ -28,11 +28,19 @@ function prepareDist(root) {
   return dist;
 }
 
+// Źródła zdjęć galerii (src/assets/uploads/**/*.webp|jpg|png) nie trafiają na produkcję —
+// strona używa wariantów sm/lg/xl. Inne pliki z uploads (np. PDF menu) są kopiowane.
+const UPLOAD_IMAGE_RE = /\.(webp|jpe?g|png)$/i;
+
 function copySrc(srcDir, dist) {
   const skipDir = path.join(srcDir, "assets", "resources");
+  const uploadsDir = path.join(srcDir, "assets", "uploads") + path.sep;
   fs.cpSync(srcDir, dist, {
     recursive: true,
-    filter: (from) => from !== skipDir && path.basename(from) !== ".DS_Store",
+    filter: (from) =>
+      from !== skipDir &&
+      path.basename(from) !== ".DS_Store" &&
+      !(from.startsWith(uploadsDir) && UPLOAD_IMAGE_RE.test(from)),
   });
 }
 
