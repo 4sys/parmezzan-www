@@ -75,11 +75,14 @@ test("sekcje sortowane wg Kolejność, potem wg nazwy pliku; brak liczby -> koni
 
 test("sekcja bez dań albo z pustymi polami nie psuje buildu — tylko ostrzeżenie", () => {
   const emptySection = collect(section({ dishes: [] }));
-  assert.strictEqual(emptySection.result, null);
-  assert.match(emptySection.warnings.join("\n"), /brak widocznych dań/);
+  assert.deepStrictEqual(emptySection.result.dishes, []);
+  assert.match(emptySection.warnings.join("\n"), /sam nagłówek/);
   const emptyDish = collect(section({ dishes: [dish({ name: tr(""), ingredients: tr(""), price: "" })] }));
-  assert.strictEqual(emptyDish.result, null);
+  assert.deepStrictEqual(emptyDish.result.dishes, []);
   assert.match(emptyDish.warnings.join("\n"), /puste danie/);
+  const untitled = collect(section({ title: tr(""), description: tr(""), dishes: [] }));
+  assert.strictEqual(untitled.result, null);
+  assert.match(untitled.warnings.join("\n"), /brak tytułu i widocznych dań/);
   const bare = collect({ visible: true, order: 1, dishes: [{}] });
   assert.strictEqual(bare.result, null);
 });

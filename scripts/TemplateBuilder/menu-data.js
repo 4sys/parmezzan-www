@@ -122,8 +122,11 @@ function normalizeSection(raw, file, warn) {
   warnPartial(section.title, "Tytuł", where, warn);
   warnPartial(section.description, "Opis sekcji", where, warn);
   if (section.dishes.length === 0) {
-    warn(`Menu: ${where}: brak widocznych dań — sekcja pominięta.`);
-    return null;
+    if (!hasAny(section.title) && !hasAny(section.description)) {
+      warn(`Menu: ${where}: brak tytułu i widocznych dań — sekcja pominięta.`);
+      return null;
+    }
+    warn(`Menu: ${where}: brak widocznych dań — wyświetlany sam nagłówek sekcji.`);
   }
   return section;
 }

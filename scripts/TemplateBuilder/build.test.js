@@ -86,7 +86,13 @@ test("ukryta sekcja nie zmienia HTML (także numeracji), pusta sekcja nie psuje 
     "c.json": sectionRaw({ order: 2, title: tr(""), description: tr(""), dishes: [] }),
   });
   assert.deepStrictEqual(withHidden.html, base.html);
-  assert.ok(withHidden.warnings.some((w) => /brak widocznych dań/.test(w)));
+  assert.ok(withHidden.warnings.some((w) => /brak tytułu i widocznych dań/.test(w)));
+});
+
+test("widoczna sekcja bez dań pokazuje sam nagłówek", () => {
+  const { html, warnings } = buildWith({ "a.json": sectionRaw({ title: tr("SZEF POLECA"), dishes: [] }) });
+  for (const lang of Object.keys(html)) assert.match(html[lang], /SZEF POLECA/);
+  assert.ok(warnings.some((w) => /sam nagłówek/.test(w)));
 });
 
 test("opis sekcji: pusty, same spacje i brak w jednym języku nie dają elementu <p>", () => {
