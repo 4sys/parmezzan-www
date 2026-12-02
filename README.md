@@ -60,7 +60,9 @@ Style: strony korzystają z commitowanego `src/css/style.css`; CI go nie regener
 - Szczegóły panelu: Sveltia CMS 5.1.0 (konfiguracja w `src/zarzadzanie/config.yml`, wersja przypięta z SRI w `src/zarzadzanie/index.html`). Kolekcje: „Ustawienia strony" i „Galeria". Edytowalne teksty strony są poza zakresem (planowane osobno).
 - Tryb redakcyjny: zapis tworzy gałąź `cms/...` i PR do `master`, Actions buduje podgląd SWA (link w komentarzu bota). Limit 3 podglądów w planie Free, więc zamykaj lub publikuj stare zmiany. „Opublikuj" scala PR i wdraża produkcję w kilka minut.
 - Logowanie przez GitHub (popup) działa tylko pod https://parmezzan.pl (nie na www bez przekierowania, nie na `*.azurestaticapps.net` ani adresach podglądu — chyba że dodasz je do `ALLOWED_ORIGINS`). Serwer: `api/src/oauth.js`.
-- Zmienne App settings w SWA: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (wymagane); `ALLOWED_ORIGINS` (opcjonalne, dodatkowe zaufane originy https po przecinku); `OAUTH_BASE_URL` (opcjonalne, nadpisuje origin callbacku). Sekrety nigdy w repo.
+- Zmienne App settings w SWA (Environment variables, Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` i `OAUTH_BASE_URL` (wszystkie wymagane; produkcja: `OAUTH_BASE_URL=https://parmezzan.pl`); `ALLOWED_ORIGINS` (opcjonalne, dodatkowe zaufane originy https po przecinku). Sekrety nigdy w repo.
+- `OAUTH_BASE_URL` jest wymagana, bo Azure Functions w SWA widzą wewnętrzny host `*.azurewebsites.net`, a nie domenę strony. Bez niej `redirect_uri` wskazywałby ten host i GitHub odrzuciłby logowanie. Serwer nie zgaduje adresu z nagłówków: brak którejkolwiek z trzech zmiennych kończy się błędem `CONFIG_MISSING` (HTTP 500) już przy starcie logowania.
+- Wygasanie tokenów: aplikacja OAuth „Parmezzan – panel zarządzania" (organizacja 4sys, app id 4074433) ma włączone „Expire user access tokens". Token użytkownika jest ważny ok. 8 godzin, a serwer nie odświeża tokenów (nie obsługuje `refresh_token`), więc po wygaśnięciu klient musi zalogować się ponownie (opis dla klienta: `docs/panel-klienta.md`). Zmiana tego ustawienia na GitHubie zmienia też zachowanie panelu.
 
 ### Test lokalny panelu (bez logowania)
 
@@ -68,10 +70,12 @@ Style: strony korzystają z commitowanego `src/css/style.css`; CI go nie regener
 
 ## Konfiguracja jednorazowa
 
-- [ ] GitHub, Settings, Developer settings, OAuth Apps, New OAuth App (najlepiej w organizacji 4sys). Homepage: `https://parmezzan.pl`, callback: `https://parmezzan.pl/api/callback`. Wygeneruj Client secret.
-- [ ] Azure Portal, Static Web App, Settings, Environment variables (Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, Apply.
+Kolejność ma znaczenie (zmienne środowiskowe muszą istnieć, zanim ktokolwiek spróbuje się zalogować):
+
+- [ ] GitHub, organizacja 4sys, Settings, Developer settings, OAuth Apps, New OAuth App („Parmezzan – panel zarządzania"). Homepage: `https://parmezzan.pl`, callback: `https://parmezzan.pl/api/callback`. Wygeneruj Client secret. Zostaw włączone „Expire user access tokens" (tokeny ważne ok. 8 h, patrz wyżej).
+- [ ] Azure Portal, Static Web App, Settings, Environment variables (Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `OAUTH_BASE_URL` (`https://parmezzan.pl`), Apply.
 - [ ] Klient: konto GitHub i zaproszenie do `4sys/parmezzan-www` z rolą Write.
-- [ ] Ruleset „Force pull requests" na `master` wymaga 1 zatwierdzenia, a klient nie zatwierdzi własnego PR, więc „Opublikuj" z jego konta zostanie odrzucone. Zalecane: zespół organizacji (np. `parmezzan-editors`) z klientem na Bypass list rulesetu w trybie „For pull requests only" (scalanie PR bez zatwierdzeń, bez bezpośredniego pushu). Alternatywa: ktoś z zespołu zatwierdza PR klienta przed publikacją.
+- [ ] Ruleset „Force pull requests" na `master` wymaga 1 zatwierdzenia, a klient nie zatwierdzi własnego PR, więc „Opublikuj" z jego konta zostanie odrzucone. Dodaj klienta do zespołu organizacji (np. `parmezzan-www-team`) i wpisz ten zespół na Bypass list rulesetu w trybie „For pull requests only" (scalanie PR bez zatwierdzeń, bez bezpośredniego pushu). Alternatywa: ktoś z zespołu zatwierdza PR klienta przed publikacją.
 - [ ] Po merge: wejdź na `/zarzadzanie`, zaloguj się, zrób testową zmianę (PR z podglądem) i opublikuj.
 
 ## Aktualizacja Sveltii
@@ -86,3 +90,4 @@ curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js | openssl dgst
 
 - Token GitHuba panelu żyje w przeglądarce na tym samym originie co strona publiczna, dlatego skrypty z CDN na stronach (lenis, gsap, hls.js) są przypięte do wersji z `integrity` (SRI). Przy aktualizacji biblioteki policz nowy hash tak jak dla Sveltii. Nie dodawaj skryptów z CDN bez SRI.
 - Nagłówki bezpieczeństwa i CSP panelu generuje `scripts/build/swa-config.js`.
+- Zależności: `.github/dependabot.yml` co miesiąc zgłasza aktualizacje npm (`/` i `/api`) oraz akcji GitHub Actions (grupowane). Akcje w workflow są przypięte do SHA commita (komentarz z wersją obok) — Dependabot aktualizuje SHA i komentarz razem. Tailwind v4 i Preline v3+ wymagają migracji, więc ich wersje główne są pominięte; przed migracją porównaj wygenerowany CSS ze `style.css`. Obie paczki z build-time (`package.json`, `api/package.json`) mają `npm audit` bez podatności; po aktualizacji uruchom `npm audit` w obu katalogach.

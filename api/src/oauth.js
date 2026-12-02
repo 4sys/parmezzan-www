@@ -5,6 +5,10 @@
 // { status, headers, body }. Rejestracja funkcji HTTP jest w index.js.
 //
 // Protokół (okno popup otwierane przez CMS):
+// Konfiguracja (App settings w SWA): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET i OAUTH_BASE_URL
+// (WYMAGANE, np. https://parmezzan.pl — origin, z którego budowany jest redirect_uri;
+// brak któregokolwiek z trzech daje CONFIG_MISSING). Opcjonalnie ALLOWED_ORIGINS.
+//
 //   1. GET /api/auth?provider=github&site_id=...&scope=repo
 //      → 302 do GitHuba z losowym `state` (kopia w ciasteczku HttpOnly).
 //   2. GET /api/callback?code=...&state=...
@@ -54,7 +58,13 @@ function readConfig(env) {
     .map((item) => item.trim())
     .filter(Boolean)
     .map((item) => parseOrigin(item, 'ALLOWED_ORIGINS'));
-  const baseUrl = env.OAUTH_BASE_URL ? parseOrigin(env.OAUTH_BASE_URL, 'OAUTH_BASE_URL') : null;
+  // Wymagana: w Azure Functions (SWA) nagłówki żądania wskazują wewnętrzny host *.azurewebsites.net,
+  // więc redirect_uri zbudowany z nich nie pasuje do adresu callbacku w aplikacji OAuth na GitHubie.
+  const rawBaseUrl = (env.OAUTH_BASE_URL || '').trim();
+  if (!rawBaseUrl) {
+    throw new OAuthError('CONFIG_MISSING', 'Brak konfiguracji serwera logowania.', 500);
+  }
+  const baseUrl = parseOrigin(rawBaseUrl, 'OAUTH_BASE_URL');
   return Object.freeze({ clientId, clientSecret, allowedOrigins, baseUrl });
 }
 
@@ -62,16 +72,6 @@ function getHeader(headers, name) {
   if (!headers) return '';
   if (typeof headers.get === 'function') return headers.get(name) || '';
   return headers[name] || headers[name.toLowerCase()] || '';
-}
-
-// Origin, pod którym działa ten serwer. SWA ustawia X-Forwarded-Host; GitHub i tak
-// odrzuci redirect_uri niezgodny z zarejestrowanym adresem callback.
-function resolveBaseUrl(requestUrl, headers, config) {
-  if (config.baseUrl) return config.baseUrl;
-  const url = new URL(requestUrl);
-  const host = getHeader(headers, 'x-forwarded-host').split(',')[0].trim() || url.host;
-  const proto = getHeader(headers, 'x-forwarded-proto').split(',')[0].trim() || url.protocol.slice(0, -1);
-  return parseOrigin(`${proto}://${host}`, 'adresie żądania');
 }
 
 function normalizeScope(raw) {
@@ -194,7 +194,7 @@ function handleAuth({ url, headers, env }) {
     const authorize = new URL('/login/oauth/authorize', GITHUB_ORIGIN);
     authorize.search = new URLSearchParams({
       client_id: config.clientId,
-      redirect_uri: `${resolveBaseUrl(url, headers, config)}/api/callback`,
+      redirect_uri: `${config.baseUrl}/api/callback`,
       scope,
       state,
       allow_signup: 'false',
@@ -256,7 +256,7 @@ async function handleCallback({ url, headers, env, fetchImpl = fetch }) {
     if (!code || !state || !expected || !safeEqual(state, expected)) {
       throw new OAuthError('CSRF_DETECTED', 'Sesja logowania wygasła lub jest niepoprawna. Spróbuj ponownie.');
     }
-    const redirectUri = `${resolveBaseUrl(url, headers, config)}/api/callback`;
+    const redirectUri = `${config.baseUrl}/api/callback`;
     const token = await exchangeCode({ code, redirectUri, config, fetchImpl });
     return htmlResponse({ result: { token }, allowedOrigins: config.allowedOrigins });
   } catch (error) {

@@ -10,6 +10,8 @@ Panel pozwala zmieniać zdjęcia w galerii oraz kilka ustawień strony. Działa 
 
 Logować się można tylko na https://parmezzan.pl/zarzadzanie/, nie na adresach podglądu.
 
+**Logowanie wygasa po około 8 godzinach.** To zabezpieczenie GitHuba: po tym czasie panel nie ma już uprawnień do zapisu. Nie tracisz zapisanych zmian, ale kolejna operacja (zapis, publikacja, odświeżenie listy) może zakończyć się błędem autoryzacji albo panel poprosi o ponowne zalogowanie. Wtedy wyloguj się z panelu (lub odśwież stronę `/zarzadzanie/`) i zaloguj ponownie przez GitHub, a potem powtórz ostatnią czynność. Niezapisane zmiany w otwartym formularzu mogą przepaść, dlatego przy dłuższej pracy zapisuj je na bieżąco (przycisk „Zapisz").
+
 ## Galeria: zdjęcia na stronie
 
 Otwórz „Galeria", potem „Galeria zdjęć".
@@ -49,6 +51,7 @@ Jednocześnie mogą istnieć tylko 3 podglądy. Opublikuj albo usuń stare, nied
 
 ## Co robić, gdy coś nie działa
 
+- Panel pokazuje błąd autoryzacji albo prosi o logowanie: minęło ok. 8 godzin od logowania, zaloguj się ponownie (patrz „Logowanie").
 - Nie możesz się zalogować lub „Opublikuj" jest odrzucone: napisz do 4sys.
 - Podgląd nie pojawia się po kilkunastu minutach: napisz do 4sys.
 - Zmiany nie widać na stronie po kilkunastu minutach od publikacji: odśwież stronę (Ctrl+F5, na telefonie otwórz w oknie prywatnym), a potem napisz do 4sys.
