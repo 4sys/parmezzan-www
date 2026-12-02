@@ -250,9 +250,9 @@ collections:
             required: false
             hint: 'Akapit nad słownikiem; pusty nie pojawia się na stronie. / Paragrafo sopra il glossario; se vuoto non compare sul sito.'
             fields:
-              - { name: pl, label: Polski / Polacco, widget: text, required: false, pattern: ['^.{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
-              - { name: it, label: Włoski / Italiano, widget: text, required: false, pattern: ['^.{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
-              - { name: en, label: Angielski / Inglese, widget: text, required: false, pattern: ['^.{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
+              - { name: pl, label: Polski / Polacco, widget: text, required: false, pattern: ['^[\s\S]{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
+              - { name: it, label: Włoski / Italiano, widget: text, required: false, pattern: ['^[\s\S]{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
+              - { name: en, label: Angielski / Inglese, widget: text, required: false, pattern: ['^[\s\S]{0,600}$', 'Maks. 600 znaków / Max 600 caratteri'] }
           - name: glossary
             label: Słownik pojęć / Glossario
             label_singular: Pojęcie / Termine
