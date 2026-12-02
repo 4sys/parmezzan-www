@@ -27,7 +27,8 @@ test("renderGallery: check nie zapisuje, zapis aktualizuje, potem czysto", () =>
     assert.strictEqual(renderGallery({ root, check: true }).changed.length, 3);
     assert.strictEqual(fs.readFileSync(path.join(root, "index.html"), "utf8"), page);
     assert.strictEqual(renderGallery({ root }).changed.length, 3);
-    assert.match(fs.readFileSync(path.join(root, "en", "index.html"), "utf8"), /\.\.\/assets\/images\/sm\/gallery-01\.webp/);
+    const first = loadGallery()[0].name; // nie zakładaj stałej nazwy — panel pozwala usunąć dowolne zdjęcie
+    assert.ok(fs.readFileSync(path.join(root, "en", "index.html"), "utf8").includes(`../assets/images/sm/${first}.webp`));
     assert.strictEqual(renderGallery({ root, check: true }).changed.length, 0);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
@@ -37,7 +38,7 @@ test("renderGallery: check nie zapisuje, zapis aktualizuje, potem czysto", () =>
 test("renderGallery: brak WebP -> błąd", () => {
   const root = makeRoot();
   try {
-    fs.unlinkSync(path.join(root, "assets", "images", "xl", "gallery-01.webp"));
+    fs.unlinkSync(path.join(root, "assets", "images", "xl", `${loadGallery()[0].name}.webp`));
     assert.throws(() => renderGallery({ root }), /Brak pliku/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
