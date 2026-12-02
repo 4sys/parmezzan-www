@@ -1,0 +1,82 @@
+{
+  "order": 50,
+  "visible": true,
+  "title": {
+    "pl": "DESKA WĘDLIN, SERÓW",
+    "it": "TAGLIERE DI SALUMI E FORMAGGI",
+    "en": "COLD CUTS AND CHEESE BOARD"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "TAGLIERE DI SALUMI E FORMAGGI",
+        "it": "TAGLIERE DI SALUMI E FORMAGGI",
+        "en": "TAGLIERE DI SALUMI E FORMAGGI"
+      },
+      "ingredients": {
+        "pl": "deska wyselekcjonowanych włoskich wędlin oraz serów - oliwki - focaccia",
+        "it": "tagliere di salumi e formaggi selezionati italiani - olive - focaccia",
+        "en": "board of selected Italian cold cuts and cheeses - olives - focaccia"
+      },
+      "price": "",
+      "icons": [],
+      "tags": [],
+      "variants": [
+        {
+          "visible": true,
+          "name": {
+            "pl": "",
+            "it": "",
+            "en": ""
+          },
+          "ingredients": {
+            "pl": "deska dla 1 osoby",
+            "it": "tagliere per 1 persona",
+            "en": "board for 1 person"
+          },
+          "price": "55,-",
+          "icons": [],
+          "tags": []
+        },
+        {
+          "visible": true,
+          "name": {
+            "pl": "",
+            "it": "",
+            "en": ""
+          },
+          "ingredients": {
+            "pl": "deska dla 2 osób",
+            "it": "tagliere per 2 persone",
+            "en": "board for 2 people"
+          },
+          "price": "80,-",
+          "icons": [],
+          "tags": []
+        },
+        {
+          "visible": true,
+          "name": {
+            "pl": "",
+            "it": "",
+            "en": ""
+          },
+          "ingredients": {
+            "pl": "deska dla 4 osób",
+            "it": "tagliere per 4 persone",
+            "en": "board for 4 people"
+          },
+          "price": "160,-",
+          "icons": [],
+          "tags": []
+        }
+      ]
+    }
+  ]
+}

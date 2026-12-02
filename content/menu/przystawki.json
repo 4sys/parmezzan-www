@@ -1,0 +1,124 @@
+{
+  "order": 40,
+  "visible": true,
+  "title": {
+    "pl": "PRZYSTAWKI",
+    "it": "ANTIPASTI",
+    "en": "APPETIZERS"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "BRUSCHETTA CLASSICA",
+        "it": "BRUSCHETTA CLASSICA",
+        "en": "BRUSCHETTA CLASSICA"
+      },
+      "ingredients": {
+        "pl": "chrupiąca focaccia - pomidorki - czosnek - oregano - bazylia - oliwa EVO",
+        "it": "focaccia croccante - pomodorini - aglio - origano - basilico - olio EVO",
+        "en": "crispy focaccia - cherry tomatoes - garlic - oregano - basil - EVO oil"
+      },
+      "price": "27,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "BRUSCHETTA BELLA",
+        "it": "BRUSCHETTA BELLA",
+        "en": "BRUSCHETTA BELLA"
+      },
+      "ingredients": {
+        "pl": "chrupiąca focaccia - straciatella lub burrata - pesto bazyliowe - karmelizowane pomidorki",
+        "it": "focaccia croccante - stracciatella o burrata - pesto di basilico - pomodorini caramellati",
+        "en": "crispy focaccia - stracciatella or burrata - basil pesto - caramelized cherry tomatoes"
+      },
+      "price": "37,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "BRUSCHETTA CON ASPARAGI VERDI E BURRATA",
+        "it": "BRUSCHETTA CON ASPARAGI VERDI E BURRATA",
+        "en": "BRUSCHETTA CON ASPARAGI VERDI E BURRATA"
+      },
+      "ingredients": {
+        "pl": "chrupiąca focaccia - straciatella/burrata - zielone szparagi - pomidorki - oliwa cytrynowa",
+        "it": "focaccia croccante – stracciatella/burrata – asparagi verdi – pomodorini – olio al limone",
+        "en": "crispy focaccia – stracciatella/burrata – green asparagus – cherry tomatoes – lemon oil"
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "TATAR WOŁOWY",
+        "it": "TATAR WOŁOWY",
+        "en": "TATAR WOŁOWY"
+      },
+      "ingredients": {
+        "pl": "mięso wołowe - szalotka - musztarda - pietruszka - karczoch - oliwa truflowa",
+        "it": "manzo - scalogno - senape - prezzemolo - carciofo - olio al tartufo",
+        "en": "beef - shallot - mustard - parsley - artichoke - truffle oil"
+      },
+      "price": "49,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CARPACCIO DI BRESAOLA",
+        "it": "CARPACCIO DI BRESAOLA",
+        "en": "CARPACCIO DI BRESAOLA"
+      },
+      "ingredients": {
+        "pl": "bresaola - rukola - Grana Padano D.O.P. - zest z cytryny - pieprz - oliwa EVO - focaccia",
+        "it": "bresaola - rucola - Grana Padano D.O.P. - scorza di limone - pepe - olio EVO - focaccia",
+        "en": "bresaola - arugula - Grana Padano D.O.P. - lemon zest - pepper - EVO oil - focaccia"
+      },
+      "price": "45,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CAMEMBERT CON TARTUFO",
+        "it": "CAMEMBERT CON TARTUFO",
+        "en": "CAMEMBERT CON TARTUFO"
+      },
+      "ingredients": {
+        "pl": "camembert zapiekany w piecu - miód - peperoncino - trufla - focaccia",
+        "it": "camembert al forno – miele – peperoncino – tartufo – focaccia",
+        "en": "oven-baked camembert – honey – peperoncino – truffle – focaccia"
+      },
+      "price": "37,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

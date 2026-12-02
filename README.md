@@ -11,7 +11,8 @@ Dokumentacja: [instrukcja dla klienta](docs/panel-klienta.md) | [skrypty: menu, 
 | `src/` | źródło strony; markery `<!-- settings:NAME:start/end -->` (`menu-link`, `menu-button`, `opening-hours`, `maintenance-message`) są podmieniane przy buildzie |
 | `content/settings.json` | ustawienia edytowane w panelu |
 | `scripts/images/gallery.json` | lista zdjęć galerii |
-| `scripts/TemplateBuilder/` | strony menu (`data.json` + `template_*.html`) |
+| `content/menu/*.json`, `content/menu-info.json` | treść menu (jeden plik na sekcję) i informacje pod menu, edytowane w panelu |
+| `scripts/TemplateBuilder/` | strony menu (treść z `content/` + `template_*.html`) |
 | `scripts/build/` | build strony |
 | `api/` | Azure Functions: serwer OAuth panelu (`/api/auth`, `/api/callback`) |
 | `dist/` | wynik builda (w `.gitignore`), to jest wdrażane |
@@ -57,7 +58,7 @@ Style: strony korzystają z commitowanego `src/css/style.css`; CI go nie regener
 ## Panel CMS i OAuth
 
 - Panel: https://parmezzan.pl/zarzadzanie/ (bez przekierowania z `/admin`, który zwraca 404; ścieżki celowo nie ma w `robots.txt` — indeksowanie blokuje `noindex` w meta i nagłówku `X-Robots-Tag`). Etykiety pól w panelu są dwujęzyczne PL / IT, interfejs Sveltii tłumaczy się sam wg języka przeglądarki.
-- Szczegóły panelu: Sveltia CMS 5.1.0 (konfiguracja w `src/zarzadzanie/config.yml`, wersja przypięta z SRI w `src/zarzadzanie/index.html`). Kolekcje: „Ustawienia strony" i „Galeria". Edytowalne teksty strony są poza zakresem (planowane osobno).
+- Szczegóły panelu: Sveltia CMS 5.1.0 (konfiguracja w `src/zarzadzanie/config.yml`, wersja przypięta z SRI w `src/zarzadzanie/index.html`). Kolekcje: „Ustawienia strony", „Menu – sekcje i dania" (folder `content/menu`, wpis na sekcję; slug z `title.pl`), „Menu – informacje pod menu" i „Galeria". Pozostałe teksty strony są poza zakresem (planowane osobno).
 - Tryb redakcyjny: zapis tworzy gałąź `cms/...` i PR do `master`, Actions buduje podgląd SWA (link w komentarzu bota). Limit 3 podglądów w planie Free, więc zamykaj lub publikuj stare zmiany. „Opublikuj" scala PR i wdraża produkcję w kilka minut.
 - Logowanie przez GitHub (popup) działa tylko pod https://parmezzan.pl (nie na www bez przekierowania, nie na `*.azurestaticapps.net` ani adresach podglądu — chyba że dodasz je do `ALLOWED_ORIGINS`). Serwer: `api/src/oauth.js`.
 - Zmienne App settings w SWA (Environment variables, Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` i `OAUTH_BASE_URL` (wszystkie wymagane; produkcja: `OAUTH_BASE_URL=https://parmezzan.pl`); `ALLOWED_ORIGINS` (opcjonalne, dodatkowe zaufane originy https po przecinku). Sekrety nigdy w repo.

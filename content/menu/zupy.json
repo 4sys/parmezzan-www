@@ -1,0 +1,33 @@
+{
+  "order": 70,
+  "visible": true,
+  "title": {
+    "pl": "ZUPY",
+    "it": "ZUPPE",
+    "en": "SOUPS"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "ZUPPA DEL GIORNO",
+        "it": "ZUPPA DEL GIORNO",
+        "en": "ZUPPA DEL GIORNO"
+      },
+      "ingredients": {
+        "pl": "codziennie inna propozycja / zapytaj obsługę",
+        "it": "proposta diversa ogni giorno / chiedi al personale",
+        "en": "different daily suggestion / ask the staff"
+      },
+      "price": "cena dnia",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

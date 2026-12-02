@@ -1,0 +1,162 @@
+{
+  "order": 60,
+  "visible": true,
+  "title": {
+    "pl": "WŁOSKIE SPECJAŁY",
+    "it": "SPECIALITÀ ITALIANE",
+    "en": "ITALIAN SPECIALTIES"
+  },
+  "description": {
+    "pl": "",
+    "it": "",
+    "en": ""
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "PARMIGIANA DI MELANZANE",
+        "it": "PARMIGIANA DI MELANZANE",
+        "en": "PARMIGIANA DI MELANZANE"
+      },
+      "ingredients": {
+        "pl": "grillowany bakłażan - pomidory San Marzano D.O.P. - mozzarella Fior di latte - Grana Padano D.O.P. - bazylia - focaccia",
+        "it": "melanzana grigliata – pomodori San Marzano D.O.P. – mozzarella fior di latte – Grana Padano D.O.P. – basilico – focaccia",
+        "en": "grilled eggplant – San Marzano D.O.P. tomatoes – Fior di latte mozzarella – Grana Padano D.O.P. – basil – focaccia"
+      },
+      "price": "48,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CRESPELLA RAGÙ E PISELLI",
+        "it": "CRESPELLA RAGÙ E PISELLI",
+        "en": "CRESPELLA RAGÙ E PISELLI"
+      },
+      "ingredients": {
+        "pl": "beszamel - sos boloński - zielony groszek - Grana Padano D.O.P. - mix sałat",
+        "it": "besciamella - sugo alla bolognese - piselli verdi - Grana Padano D.O.P. - insalata mista",
+        "en": "béchamel - Bolognese sauce - green peas - Grana Padano D.O.P. - mixed salad"
+      },
+      "price": "38,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CRESPELLA RICOTTA E SPINACI",
+        "it": "CRESPELLA RICOTTA E SPINACI",
+        "en": "CRESPELLA RICOTTA E SPINACI"
+      },
+      "ingredients": {
+        "pl": "naleśnik szpinakowy - beszamel - ricotta - szpinak - Grana Padano D.O.P. - mix sałat",
+        "it": "crepe agli spinaci - besciamella - ricotta - spinaci - Grana Padano D.O.P. - insalata mista",
+        "en": "spinach crepe - béchamel - ricotta - spinach - Grana Padano D.O.P. - mixed salad"
+      },
+      "price": "38,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "CRESPELLA COTTO & FUNGHI",
+        "it": "CRESPELLA COTTO & FUNGHI",
+        "en": "CRESPELLA COTTO & FUNGHI"
+      },
+      "ingredients": {
+        "pl": "szynka gotowana - grzyby - beszamel - mozzarella - Grana Padano D.O.P. - mix sałat",
+        "it": "prosciutto cotto - funghi - besciamella - mozzarella - Grana Padano D.O.P. - insalata mista",
+        "en": "cooked ham - mushrooms - béchamel - mozzarella - Grana Padano D.O.P. - mixed salad"
+      },
+      "price": "38,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "GNOCCHI CON PORCINI",
+        "it": "GNOCCHI CON PORCINI",
+        "en": "GNOCCHI CON PORCINI"
+      },
+      "ingredients": {
+        "pl": "borowiki - czosnek - śmietana - szafran - pietruszka - Grana Padano D.O.P - zest z cytryny",
+        "it": "funghi porcini - aglio - panna - zafferano - prezzemolo - Grana Padano D.O.P. - scorza di limone",
+        "en": "porcini mushrooms - garlic - cream - saffron - parsley - Grana Padano D.O.P. - lemon zest"
+      },
+      "price": "48,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "GNOCCHI ALLA SORRENTINA",
+        "it": "GNOCCHI ALLA SORRENTINA",
+        "en": "GNOCCHI ALLA SORRENTINA"
+      },
+      "ingredients": {
+        "pl": "pomdory Pelati - czosnek - bazylia - mozzarella - Grana Padano D.O.P",
+        "it": "pomodori Pelati - aglio - basilico - mozzarella - Grana Padano D.O.P",
+        "en": "Pelati tomatoes - garlic - basil - mozzarella - Grana Padano D.O.P"
+      },
+      "price": "40,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "GNOCCHI CON PESTO VERDE",
+        "it": "GNOCCHI CON PESTO VERDE",
+        "en": "GNOCCHI CON PESTO VERDE"
+      },
+      "ingredients": {
+        "pl": "pesto bazyliowe - burrata / straciatella - pomidorki karmelizowane - Grana Padano D.O.P.",
+        "it": "pesto di basilico – burrata / stracciatella – pomodorini caramellati – Grana Padano D.O.P.",
+        "en": "basil pesto – burrata / stracciatella – caramelized cherry tomatoes – Grana Padano D.O.P."
+      },
+      "price": "47,-",
+      "icons": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "ingredients": {
+        "pl": "zapytaj obsługę o dostępność / opcjonalnie bez sałatki",
+        "it": "chiedi al personale per la disponibilità / opzionalmente senza insalata",
+        "en": "ask the staff for availability / optionally without salad"
+      },
+      "price": "28,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}

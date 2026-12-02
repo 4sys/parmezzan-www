@@ -1,0 +1,120 @@
+{
+  "order": 90,
+  "visible": true,
+  "title": {
+    "pl": "ŚWIEŻE OWOCE MORZA",
+    "it": "FRUTTI DI MARE FRESCHI",
+    "en": "FRESH SEAFOOD"
+  },
+  "description": {
+    "pl": "dostępne tylko od czwartku do wyczerpania zapasów",
+    "it": "/ disponibile solo da giovedì fino ad esaurimento scorte",
+    "en": "available only from Thursday until supplies last"
+  },
+  "dishes": [
+    {
+      "visible": true,
+      "name": {
+        "pl": "COZZE AL VINO",
+        "it": "COZZE AL VINO",
+        "en": "COZZE AL VINO"
+      },
+      "ingredients": {
+        "pl": "świeże mule - czosnek - białe wino - masło - pietruszka - oliwa EVO - focaccia",
+        "it": "cozze fresche - aglio - vino bianco - burro - prezzemolo - olio EVO - focaccia",
+        "en": "fresh mussels - garlic - white wine - butter - parsley - EVO oil - focaccia"
+      },
+      "price": "65,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "ZUPPETA DI GAMBERI E COZZE",
+        "it": "ZUPPETA DI GAMBERI E COZZE",
+        "en": "ZUPPETA DI GAMBERI E COZZE"
+      },
+      "ingredients": {
+        "pl": "świeże krewetki - świeże mule - pomidory San Marzano D.O.P - czosnek - białe wino - pietruszka - oliwa EVO - focaccia",
+        "it": "gamberi freschi - cozze fresche - pomodorini San Marzano D.O.P - aglio - vino bianco - prezzemolo - olio EVO - focaccia",
+        "en": "fresh shrimp - fresh mussels - San Marzano D.O.P tomatoes - garlic - white wine - parsley - EVO oil - focaccia"
+      },
+      "price": "75,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "GAMBERI FRESCHI AL VINO",
+        "it": "GAMBERI FRESCHI AL VINO",
+        "en": "GAMBERI FRESCHI AL VINO"
+      },
+      "ingredients": {
+        "pl": "świeże krewetki - czosnek - białe wino - masło - pietruszka - zest z cytryny - oliwa EVO - mix sałat - focaccia",
+        "it": "gamberi freschi - aglio - vino bianco - burro - prezzemolo - scorza di limone - olio EVO - insalata mista - focaccia",
+        "en": "fresh shrimp - garlic - white wine - butter - parsley - lemon zest - EVO oil - mixed salad - focaccia"
+      },
+      "price": "65,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPAGHETTI CON GAMBERI",
+        "it": "SPAGHETTI CON GAMBERI",
+        "en": "SPAGHETTI CON GAMBERI"
+      },
+      "ingredients": {
+        "pl": "świeże krewetki - pomidorki koktajlowe - czosnek - białe wino - pietruszka - zest z cytryny",
+        "it": "gamberi freschi - pomodorini - aglio - vino bianco - prezzemolo - scorza di limone",
+        "en": "fresh shrimp - cherry tomatoes - garlic - white wine - parsley - lemon zest"
+      },
+      "price": "69,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "LINGUINE MISTO MARE",
+        "it": "LINGUINE MISTO MARE",
+        "en": "LINGUINE MISTO MARE"
+      },
+      "ingredients": {
+        "pl": "świeże krewetki - świeże mule - pomidorki koktajlowe - czosnek - białe wino - pietruszka - zest z cytryny - oliwa EVO",
+        "it": "gamberi freschi - cozze fresche - pomodorini - aglio - vino bianco - prezzemolo - scorza di limone - olio EVO",
+        "en": "fresh shrimp - fresh mussels - cherry tomatoes - garlic - white wine - parsley - lemon zest - EVO oil"
+      },
+      "price": "85,-",
+      "icons": [],
+      "tags": [],
+      "variants": []
+    },
+    {
+      "visible": true,
+      "name": {
+        "pl": "SPAGHETTI ALLE VONGOLE VERACI",
+        "it": "SPAGHETTI ALLE VONGOLE VERACI",
+        "en": "SPAGHETTI ALLE VONGOLE VERACI"
+      },
+      "ingredients": {
+        "pl": "vongole - czosnek - pietruszka - peperoncino - zest z cytryny - / zapytaj obsługę o dostępność /",
+        "it": "vongole – aglio – prezzemolo – peperoncino – zest di limone – / chiedi al personale la disponibilità /",
+        "en": "vongole – garlic – parsley – peperoncino – lemon zest – / ask the staff for availability /"
+      },
+      "price": "79,-",
+      "icons": [
+        "spicy"
+      ],
+      "tags": [],
+      "variants": []
+    }
+  ]
+}
