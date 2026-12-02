@@ -137,7 +137,7 @@ function renderHandshakePage({ result, allowedOrigins, nonce }) {
   const message = ${scriptJson(message)};
   const trusted = new Set([window.location.origin].concat(${scriptJson(allowedOrigins)}));
   if (!window.opener) {
-    document.getElementById('info').textContent = 'Otwórz panel /admin i zaloguj się stamtąd.';
+    document.getElementById('info').textContent = 'Otwórz panel /zarzadzanie i zaloguj się stamtąd.';
     return;
   }
   window.addEventListener('message', (event) => {

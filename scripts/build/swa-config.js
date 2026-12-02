@@ -1,6 +1,6 @@
 "use strict";
 
-const ADMIN_CSP =
+const PANEL_CSP =
   "default-src 'self'; script-src 'self' https://unpkg.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; " +
   "font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; " +
   "media-src 'self' blob:; frame-src blob:; " +
@@ -29,9 +29,9 @@ const MENU_ROUTES = [
 function baseRoutes() {
   return [
     {
-      route: "/admin*",
+      route: "/zarzadzanie*",
       headers: {
-        "Content-Security-Policy": ADMIN_CSP,
+        "Content-Security-Policy": PANEL_CSP,
         "X-Frame-Options": "DENY",
         "X-Robots-Tag": "noindex, nofollow",
         "Cache-Control": "no-cache",
@@ -78,7 +78,7 @@ function buildSwaConfig({ siteEnabled, menuMode, pdfUrl }) {
   }
   return {
     trailingSlash: "auto",
-    // Przy wyłączonej stronie brakujący plik pod wyjątkami (/assets/*, /admin* …) nie może pokazać strony głównej.
+    // Przy wyłączonej stronie brakujący plik pod wyjątkami (/assets/*, /zarzadzanie* …) nie może pokazać strony głównej.
     responseOverrides: { 404: { rewrite: siteEnabled ? "/index.html" : "/maintenance.html", statusCode: 404 } },
     platform: { apiRuntime: "node:22" },
     globalHeaders: { ...GLOBAL_HEADERS },
@@ -86,4 +86,4 @@ function buildSwaConfig({ siteEnabled, menuMode, pdfUrl }) {
   };
 }
 
-module.exports = { buildSwaConfig, ADMIN_CSP };
+module.exports = { buildSwaConfig, PANEL_CSP };

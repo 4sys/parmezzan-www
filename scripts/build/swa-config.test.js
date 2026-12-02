@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
-const { buildSwaConfig, ADMIN_CSP } = require("./swa-config");
+const { buildSwaConfig, PANEL_CSP } = require("./swa-config");
 
 const routes = (o) => buildSwaConfig(o).routes.map((r) => r.route);
 
@@ -14,22 +14,22 @@ test("stałe części konfiguracji", () => {
 });
 
 test("CSP panelu pozwala na WebAssembly (dekodowanie HEIC), ale nie na 'unsafe-eval'", () => {
-  assert.match(ADMIN_CSP, /script-src[^;]*'wasm-unsafe-eval'/);
-  assert.doesNotMatch(ADMIN_CSP, /'unsafe-eval'/);
+  assert.match(PANEL_CSP, /script-src[^;]*'wasm-unsafe-eval'/);
+  assert.doesNotMatch(PANEL_CSP, /'unsafe-eval'/);
 });
 
-test("/admin* pierwszy, potem /api/*", () => {
+test("/zarzadzanie* pierwszy, potem /api/*", () => {
   for (const siteEnabled of [true, false]) {
     const c = buildSwaConfig({ siteEnabled, menuMode: "website" });
-    assert.strictEqual(c.routes[0].route, "/admin*");
-    assert.strictEqual(c.routes[0].headers["Content-Security-Policy"], ADMIN_CSP);
+    assert.strictEqual(c.routes[0].route, "/zarzadzanie*");
+    assert.strictEqual(c.routes[0].headers["Content-Security-Policy"], PANEL_CSP);
     assert.strictEqual(c.routes[1].route, "/api/*");
   }
 });
 
 test("menu website: brak tras menu", () => {
   assert.deepStrictEqual(routes({ siteEnabled: true, menuMode: "website" }), [
-    "/admin*", "/api/*", "/maintenance", "/maintenance.html", "/index.html",
+    "/zarzadzanie*", "/api/*", "/maintenance", "/maintenance.html", "/index.html",
   ]);
 });
 
@@ -54,7 +54,7 @@ test("menu pdf: sześć tras na pdfUrl", () => {
 test("siteEnabled=false: kolejność i catch-all na końcu", () => {
   const c = buildSwaConfig({ siteEnabled: false, menuMode: "hidden" });
   assert.deepStrictEqual(c.routes.map((r) => r.route), [
-    "/admin*", "/api/*", "/assets/*", "/css/*", "/robots.txt", "/maintenance", "/maintenance.html", "/*",
+    "/zarzadzanie*", "/api/*", "/assets/*", "/css/*", "/robots.txt", "/maintenance", "/maintenance.html", "/*",
   ]);
   const last = c.routes[c.routes.length - 1];
   assert.deepStrictEqual(last, { route: "/*", redirect: "/maintenance", statusCode: 302 });

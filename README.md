@@ -1,6 +1,6 @@
 # parmezzan-www
 
-Strona restauracji Parmezzan (https://parmezzan.pl) w trzech językach (PL, IT, EN). Statyczny HTML + Tailwind, hostowana w Azure Static Web Apps, z panelem CMS dla klienta pod `/admin/`.
+Strona restauracji Parmezzan (https://parmezzan.pl) w trzech językach (PL, IT, EN). Statyczny HTML + Tailwind, hostowana w Azure Static Web Apps, z panelem CMS dla klienta pod `/zarzadzanie/`.
 
 Dokumentacja: [instrukcja dla klienta](docs/panel-klienta.md) | [skrypty: menu, galeria, film](scripts/README.md)
 
@@ -36,7 +36,7 @@ npm run images   # warianty zdjęć galerii + HTML galerii w src/ (zob. scripts/
 
 | Ustawienie | Wartości (domyślnie) | Skutek |
 |---|---|---|
-| `siteEnabled` | bool (`true`) | `false`: wszystko 302 na `/maintenance` (strona `maintenance.html`, noindex; 404 też pokazuje komunikat). Wyjątki: `/admin*`, `/api/*`, `/assets/*`, `/css/*`, `/robots.txt` |
+| `siteEnabled` | bool (`true`) | `false`: wszystko 302 na `/maintenance` (strona `maintenance.html`, noindex; 404 też pokazuje komunikat). Wyjątki: `/zarzadzanie*`, `/api/*`, `/assets/*`, `/css/*`, `/robots.txt` |
 | `maintenanceMessage` | `{pl,it,en}`, do 500 znaków | treść `maintenance.html` |
 | `menuMode` | `hidden` (domyślnie) / `website` / `pdf` | `hidden`: brak linku „Menu" i przycisku w hero, 302 z `/menu(.html)`, `/en/menu(.html)`, `/it/menu(.html)` na stronę główną języka, brak w sitemapie. `website`: link i przycisk do `menu.html`, strony menu w sitemapie. `pdf`: link i przycisk otwierają PDF w nowej karcie, strony menu 302 na PDF |
 | `menuPdf` | `""`, `/assets/menu/<plik>.pdf` lub `/assets/uploads/<plik>.pdf`, do 10 MB | `pdf` bez pliku działa jak `website` i daje ostrzeżenie w logu builda |
@@ -56,14 +56,15 @@ Style: strony korzystają z commitowanego `src/css/style.css`; CI go nie regener
 
 ## Panel CMS i OAuth
 
-- Panel: https://parmezzan.pl/admin/, Sveltia CMS 5.1.0 (konfiguracja w `src/admin/config.yml`, wersja przypięta z SRI w `src/admin/index.html`). Kolekcje: „Ustawienia strony" i „Galeria". Edytowalne teksty strony są poza zakresem (planowane osobno).
+- Panel: https://parmezzan.pl/zarzadzanie/ (bez przekierowania z `/admin`, który zwraca 404; ścieżki celowo nie ma w `robots.txt` — indeksowanie blokuje `noindex` w meta i nagłówku `X-Robots-Tag`). Etykiety pól w panelu są dwujęzyczne PL / IT, interfejs Sveltii tłumaczy się sam wg języka przeglądarki.
+- Szczegóły panelu: Sveltia CMS 5.1.0 (konfiguracja w `src/zarzadzanie/config.yml`, wersja przypięta z SRI w `src/zarzadzanie/index.html`). Kolekcje: „Ustawienia strony" i „Galeria". Edytowalne teksty strony są poza zakresem (planowane osobno).
 - Tryb redakcyjny: zapis tworzy gałąź `cms/...` i PR do `master`, Actions buduje podgląd SWA (link w komentarzu bota). Limit 3 podglądów w planie Free, więc zamykaj lub publikuj stare zmiany. „Opublikuj" scala PR i wdraża produkcję w kilka minut.
 - Logowanie przez GitHub (popup) działa tylko pod https://parmezzan.pl (nie na www bez przekierowania, nie na `*.azurestaticapps.net` ani adresach podglądu — chyba że dodasz je do `ALLOWED_ORIGINS`). Serwer: `api/src/oauth.js`.
 - Zmienne App settings w SWA: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (wymagane); `ALLOWED_ORIGINS` (opcjonalne, dodatkowe zaufane originy https po przecinku); `OAUTH_BASE_URL` (opcjonalne, nadpisuje origin callbacku). Sekrety nigdy w repo.
 
 ### Test lokalny panelu (bez logowania)
 
-`npm run build && npm run serve`, potem w Chrome/Edge (Chromium; Firefox i Safari nie działają) otwórz http://localhost:8080/admin/, wybierz „Pracuj z lokalnym repozytorium" i wskaż katalog repo. Zmiany zapisują się bezpośrednio w plikach (`content/settings.json`, `scripts/images/gallery.json`, `src/assets/...`). Po zmianie ponownie `npm run build` i odśwież stronę.
+`npm run build && npm run serve`, potem w Chrome/Edge (Chromium; Firefox i Safari nie działają) otwórz http://localhost:8080/zarzadzanie/, wybierz „Pracuj z lokalnym repozytorium" i wskaż katalog repo. Zmiany zapisują się bezpośrednio w plikach (`content/settings.json`, `scripts/images/gallery.json`, `src/assets/...`). Po zmianie ponownie `npm run build` i odśwież stronę.
 
 ## Konfiguracja jednorazowa
 
@@ -71,11 +72,11 @@ Style: strony korzystają z commitowanego `src/css/style.css`; CI go nie regener
 - [ ] Azure Portal, Static Web App, Settings, Environment variables (Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, Apply.
 - [ ] Klient: konto GitHub i zaproszenie do `4sys/parmezzan-www` z rolą Write.
 - [ ] Ruleset „Force pull requests" na `master` wymaga 1 zatwierdzenia, a klient nie zatwierdzi własnego PR, więc „Opublikuj" z jego konta zostanie odrzucone. Zalecane: zespół organizacji (np. `parmezzan-editors`) z klientem na Bypass list rulesetu w trybie „For pull requests only" (scalanie PR bez zatwierdzeń, bez bezpośredniego pushu). Alternatywa: ktoś z zespołu zatwierdza PR klienta przed publikacją.
-- [ ] Po merge: wejdź na `/admin`, zaloguj się, zrób testową zmianę (PR z podglądem) i opublikuj.
+- [ ] Po merge: wejdź na `/zarzadzanie`, zaloguj się, zrób testową zmianę (PR z podglądem) i opublikuj.
 
 ## Aktualizacja Sveltii
 
-Zmień wersję w URL w `src/admin/index.html` i policz nowy hash SRI:
+Zmień wersję w URL w `src/zarzadzanie/index.html` i policz nowy hash SRI:
 
 ```bash
 curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A

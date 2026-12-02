@@ -1,14 +1,14 @@
 # Panel strony parmezzan.pl: instrukcja
 
-Panel pozwala zmieniać zdjęcia w galerii oraz kilka ustawień strony. Działa na komputerze i na telefonie. Adres: https://parmezzan.pl/admin/
+Panel pozwala zmieniać zdjęcia w galerii oraz kilka ustawień strony. Działa na komputerze i na telefonie. Adres: https://parmezzan.pl/zarzadzanie/
 
 ## Logowanie
 
-1. Wejdź na https://parmezzan.pl/admin/ (na telefonie tak samo, w zwykłej przeglądarce).
+1. Wejdź na https://parmezzan.pl/zarzadzanie/ (na telefonie tak samo, w zwykłej przeglądarce).
 2. Kliknij logowanie przez GitHub i zaloguj się swoim kontem (4sys musi wcześniej zaprosić to konto).
 3. Panel jest po polsku, jeśli taki jest język przeglądarki. Język można zmienić w ustawieniach panelu.
 
-Logować się można tylko na https://parmezzan.pl/admin/, nie na adresach podglądu.
+Logować się można tylko na https://parmezzan.pl/zarzadzanie/, nie na adresach podglądu.
 
 ## Galeria: zdjęcia na stronie
 
