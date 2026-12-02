@@ -30,7 +30,7 @@ Co robi skrypt:
 
 Dodanie/podmiana zdjęcia: dopisz pozycję w `gallery.json` (unikalna `name`, np. `gallery-06`, trzy opisy `alt`), wrzuć plik do katalogu źródłowego i uruchom `npm run images`. Kolejność slajdów = kolejność w pliku; ostatni slajd ma na dole falę dekoracyjną.
 
-Zdjęcia z panelu CMS (pole `image`, np. `/assets/uploads/gallery/Pizza.webp`): pliki trafiają do `src/assets/uploads/gallery` (już WebP). Pozycja może mieć `image` albo `source` (gdy są oba, wygrywa `image`); bez `name` nazwa jest wyprowadzana z nazwy pliku (`u-pizza`). Warianty `u-*.webp` w `src/assets/images/` generuje CI / `npm run build` (nie są commitowane, nie trafiają do `gallery.lock.json`).
+Zdjęcia z panelu CMS (pole `image`, np. `/assets/uploads/gallery/Pizza.webp`): pliki trafiają do `src/assets/uploads/gallery` (już WebP); build akceptuje też globalny folder panelu `src/assets/uploads` (`/assets/uploads/<plik>`). Pozycja może mieć `image` albo `source` (gdy są oba, wygrywa `image`); bez `name` nazwa jest wyprowadzana z nazwy pliku (`u-pizza`). Warianty `u-*.webp` w `src/assets/images/` generuje CI / `npm run build` (nie są commitowane, nie trafiają do `gallery.lock.json`).
 
 Uwagi:
 
