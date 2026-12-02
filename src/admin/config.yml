@@ -80,6 +80,7 @@ collections:
             media_libraries:
               default:
                 config:
+                  folders: [field]
                   max_file_size: 10485760
                   slugify_filename: true
             hint: Jeden plik dla wszystkich języków, maks. 10 MB.
@@ -132,6 +133,19 @@ collections:
                 required: false
                 media_folder: /src/assets/uploads/gallery
                 public_folder: /assets/uploads/gallery
+                # Tylko folder pola (bez „Global Assets”), żeby zdjęcia nie trafiały do src/assets/uploads.
+                media_libraries:
+                  default:
+                    config:
+                      folders: [field]
+                      max_file_size: 10485760
+                      slugify_filename: true
+                      transformations:
+                        raster_image:
+                          format: webp
+                          quality: 85
+                          width: 2560
+                          height: 2560
                 hint: Zdjęcie zostanie zmniejszone i zapisane jako WebP. Pierwsze zdjęcia galerii nie mają tu podglądu — to poprawne.
               - name: alt
                 label: Opis zdjęcia

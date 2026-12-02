@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "image": "",
+      "alt": {
+        "pl": "Filet z łososia z chrupiącą skórką na szparagach, obok zielona zupa krem z grzankami",
+        "it": "Filetto di salmone con pelle croccante su asparagi, accanto una vellutata verde con crostini",
+        "en": "Crispy-skinned salmon fillet on asparagus, next to a green cream soup with croutons"
+      },
+      "mobilePosition": "left",
+      "name": "gallery-01",
+      "source": "DSC00523.jpg"
+    },
+    {
+      "image": "",
+      "alt": {
+        "pl": "Krewetki w maśle czosnkowo-ziołowym podane w miseczce",
+        "it": "Gamberi in salsa al burro, aglio ed erbe aromatiche serviti in una ciotola",
+        "en": "Prawns in garlic and herb butter sauce served in a bowl"
+      },
+      "mobilePosition": "center",
+      "name": "gallery-02",
+      "source": "DSC02293.jpg"
+    },
+    {
+      "image": "",
+      "alt": {
+        "pl": "Małże w sosie pomidorowym z grzankami z chleba, widok z góry",
+        "it": "Cozze in salsa di pomodoro con crostini di pane, vista dall'alto",
+        "en": "Mussels in tomato sauce with toasted bread, seen from above"
+      },
+      "mobilePosition": "center",
+      "name": "gallery-03",
+      "source": "DSC08831.jpg"
+    },
+    {
+      "image": "",
+      "alt": {
+        "pl": "Lada z pizzą al taglio i świeżym pieczywem",
+        "it": "Banco con pizza al taglio e pane fresco",
+        "en": "Display counter with pizza al taglio and fresh bread"
+      },
+      "mobilePosition": "center",
+      "name": "gallery-04",
+      "source": "DSC02524.jpg"
+    },
+    {
+      "image": "",
+      "alt": {
+        "pl": "Trzy pizze z pieca na drewnianym stole, widok z góry",
+        "it": "Tre pizze appena sfornate su un tavolo di legno, vista dall'alto",
+        "en": "Three freshly baked pizzas on a wooden table, seen from above"
+      },
+      "mobilePosition": "center",
+      "name": "gallery-05",
+      "source": "DSC09678.jpg"
+    },
+    {
+      "image": "/assets/uploads/dsc02248.webp",
+      "alt": {
+        "pl": "tartaletka",
+        "it": "tartaletka",
+        "en": "tartaletka"
+      },
+      "mobilePosition": "center"
+    }
+  ]
+}

@@ -13,8 +13,10 @@ const LANGS = ["pl", "it", "en"];
 const MAX_ALT = 300;
 const POSITIONS = ["left", "center", "right"];
 
-const UPLOAD_RE = /^\/assets\/uploads\/gallery\/[A-Za-z0-9][A-Za-z0-9._-]*\.(webp|jpe?g|png)$/i;
-const UPLOADS_DIR = path.join(ROOT, "src", "assets", "uploads", "gallery");
+// Zdjęcia z panelu: folder pola galerii (/assets/uploads/gallery) albo globalny folder mediów
+// (/assets/uploads) — panel pozwala wybrać/wgrać plik także z biblioteki globalnej.
+const UPLOAD_RE = /^\/assets\/uploads\/(gallery\/)?[A-Za-z0-9][A-Za-z0-9._-]*\.(webp|jpe?g|png)$/i;
+const UPLOADS_DIR = path.join(ROOT, "src", "assets", "uploads");
 
 // CMS może zapisywać puste stringi — traktujemy je jak brak wartości.
 const present = (v) => v !== undefined && v !== null && v !== "";
@@ -27,7 +29,7 @@ function deriveName(image) {
 
 function validateImage(image, label) {
   if (typeof image !== "string" || !UPLOAD_RE.test(image) || image.includes("..")) {
-    throw new Error(`gallery.json: ${label} — 'image' musi mieć postać /assets/uploads/gallery/<plik>.(webp|jpg|jpeg|png)`);
+    throw new Error(`gallery.json: ${label} — 'image' musi mieć postać /assets/uploads/gallery/<plik> lub /assets/uploads/<plik> (webp, jpg, jpeg, png)`);
   }
 }
 

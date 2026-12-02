@@ -78,10 +78,10 @@ function pruneStale(names) {
   return removed;
 }
 
-// Ścieżka pliku wgranego przez CMS; musi leżeć w src/assets/uploads/gallery.
+// Ścieżka pliku wgranego przez CMS; musi leżeć w src/assets/uploads (lub jego podkatalogu gallery).
 function uploadFile(item) {
   const file = path.resolve(ROOT, "src", `.${item.image}`);
-  if (!file.startsWith(UPLOADS_DIR + path.sep)) throw new Error(`'${item.name}': ścieżka poza src/assets/uploads/gallery (${item.image})`);
+  if (!file.startsWith(UPLOADS_DIR + path.sep)) throw new Error(`'${item.name}': ścieżka poza src/assets/uploads (${item.image})`);
   return file;
 }
 

@@ -86,3 +86,8 @@ test("komunikat z CRLF jest normalizowany do LF", () => {
   const s = validateSettings({ ...raw, maintenanceMessage: { ...raw.maintenanceMessage, pl: "A\r\nB\rC" } });
   assert.strictEqual(s.maintenanceMessage.pl, "A\nB\nC");
 });
+
+test("menuPdf: dozwolony także globalny folder mediów panelu", () => {
+  assert.strictEqual(validateSettings({ ...base(), menuPdf: "/assets/uploads/menu.pdf" }).menuPdf, "/assets/uploads/menu.pdf");
+  assert.throws(() => validateSettings({ ...base(), menuPdf: "/assets/other/menu.pdf" }), /menuPdf/);
+});

@@ -6,7 +6,8 @@ const path = require("path");
 const MENU_MODES = ["hidden", "website", "pdf"];
 const LANGS = ["pl", "it", "en"];
 const MAX_MESSAGE = 500;
-const PDF_RE = /^\/assets\/menu\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/i;
+// Folder pola PDF (/assets/menu) albo globalny folder mediów panelu (/assets/uploads).
+const PDF_RE = /^\/assets\/(menu|uploads)\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/i;
 const PDF_WARN_BYTES = 10 * 1024 * 1024;
 
 function checkBoolean(value, name) {
@@ -30,7 +31,7 @@ function checkMenuPdf(value) {
   if (typeof value !== "string") throw new Error('Ustawienie "menuPdf" musi być tekstem.');
   if (value === "") return;
   if (value.includes("..") || !PDF_RE.test(value)) {
-    throw new Error('Ustawienie "menuPdf" musi mieć postać /assets/menu/nazwa.pdf (litery, cyfry, ., _, -).');
+    throw new Error('Ustawienie "menuPdf" musi mieć postać /assets/menu/nazwa.pdf lub /assets/uploads/nazwa.pdf (litery, cyfry, ., _, -).');
   }
 }
 
