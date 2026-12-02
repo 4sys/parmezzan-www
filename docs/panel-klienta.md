@@ -50,7 +50,7 @@ W daniu ustawiasz:
 - **Tagi**: zaznacz dowolne z listy: Nowość, Polecane, Bez glutenu, Sezonowe, Bez mięsa. Tłumaczenia są automatyczne (np. NOWOŚĆ / NOVITÀ / NEW) i pokazują się obok nazwy dania.
 - **Warianty**: podpozycje dania (np. porcja dla 1 i 2 osób), pokazywane pod daniem z wcięciem. Mają te same pola co danie (poza kolejnymi wariantami) i też można je ukrywać, usuwać i przeciągać.
 
-Na stronie pomijane są: ukryte sekcje i dania, puste dania (bez nazwy, opisu i ceny) oraz sekcje bez widocznych dań. Kod HTML w tekstach nie działa (znaki `<` i `>` są pokazywane dosłownie); zwykły znak `&` (np. „COTTO & FUNGHI") działa normalnie.
+Na stronie pomijane są: ukryte sekcje i dania oraz puste dania (bez nazwy, opisu i ceny). Sekcja, która ma tytuł lub opis, ale nie ma żadnego widocznego dania, nadal pokazuje się na stronie jako sam nagłówek — aby ją ukryć, wyłącz przełącznik „Widoczna”. Kod HTML w tekstach nie działa (znaki `<` i `>` są pokazywane dosłownie); zwykły znak `&` (np. „COTTO & FUNGHI") działa normalnie.
 
 ### Dodanie nowej sekcji (np. „Szef kuchni poleca")
 
@@ -71,7 +71,7 @@ Legenda ikon (wegetariańskie / pikantne) jest stała i pokazuje się zawsze, w 
 
 ### Brakujące tłumaczenia i ostrzeżenia
 
-Zapis nigdy nie jest blokowany brakami w tłumaczeniach. Jeśli czegoś brakuje (tłumaczenie tytułu, opisu, składników, definicji, cena dania), strona i tak się zbuduje, a 4sys zobaczy ostrzeżenia w logu budowania strony. Elementy, których nie da się pokazać (np. słownikowa pozycja bez definicji w danym języku), są pomijane w tym języku. Opis, który jest pusty tylko w jednym języku, po prostu nie pokazuje się w tym języku.
+Jedynym wymaganym tłumaczeniem jest polski tytuł sekcji (bez niego panel nie pozwoli zapisać sekcji). Pozostałych braków w tłumaczeniach zapis nie blokuje. Jeśli czegoś brakuje (tłumaczenie tytułu, opisu, składników, definicji, cena dania), strona i tak się zbuduje, a 4sys zobaczy ostrzeżenia w logu budowania strony. Elementy, których nie da się pokazać (np. słownikowa pozycja bez definicji w danym języku), są pomijane w tym języku. Opis, który jest pusty tylko w jednym języku, po prostu nie pokazuje się w tym języku.
 
 ## Ustawienia strony
 
