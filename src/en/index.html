@@ -17,15 +17,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
     rel="stylesheet" />
-  <script src="https://unpkg.com/lenis@1.1.16/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.16/dist/lenis.min.js" integrity="sha384-R/FyDBkOZ8bscdrJbVc2Mr4DELnBqEbcn/QB/u4HXLH8vOL0UV6Yv6PcIdTdLZlp" crossorigin="anonymous"></script>
   <link
     href="https://fonts.googleapis.com/css2?family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&display=swap"
     rel="stylesheet">
   <script type="text/javascript" src="../assets/js/landing.js"></script>
   <script type="text/javascript" src="../assets/js/preline.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js" integrity="sha384-p9vgU/7IYJWd3I4STrtqxqR/2cAQlhIX7D/HrTnIMEjjcUox165b7se7sxmm3zDg" crossorigin="anonymous"></script>
 </head>
 
 <body class="overflow-x-hidden text-[17px] font-lato bg-black">
@@ -188,10 +188,10 @@
             <div class="grow">
               <div class="flex flex-col md:flex-row md:justify-end md:items-center gap-4 md:gap-8">
                 <a class="group text-white transition-all duration-300 ease-in-out flex" href="#">Home</a>
-                <!-- MENU: tymczasowo ukryte. Aby przywrócić: usuń ten komentarz i zamykające
+                <!-- settings:menu-link:start -->
                 <a class="group text-white/70 hover:text-white transition-all duration-300 ease-in-out flex cursor-pointer"
                   href="menu.html">Menu</a>
-                -->
+                <!-- settings:menu-link:end -->
               </div>
             </div>
 
@@ -292,7 +292,7 @@
 
     <div class="absolute bottom-[20px] w-full flex items-center justify-between xl:justify-center">
     <div class="h-full w-[110px] hidden xl:flex"></div>
-    <!-- MENU: tymczasowo ukryte. Aby przywrócić: usuń ten komentarz i zamykające
+    <!-- settings:menu-button:start -->
     <a href="menu.html" id="show-menu"
       class="flex text-lg whitespace-nowrap justify-center gap-2 items-center ml-[20px] xl:ml-auto xl:mx-auto shadow-xl bg-gray-50 backdrop-blur-md lg:font-semibold isolation-auto border-gray-50 before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-black hover:text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-4 py-2 overflow-hidden border-2 rounded-full group">
       Menu
@@ -304,7 +304,7 @@
           class="fill-gray-800 group-hover:fill-gray-800"></path>
       </svg>
     </a>
-    -->
+    <!-- settings:menu-button:end -->
     <div class="flex mr-[20px] w-[110px] gap-2">
       <div id="soundToggle"
         class="size-[48px] flex-shrink-0 cursor-pointer group bg-white backdrop-blur-md rounded-full flex items-center justify-center transition-all duration-300">
@@ -523,9 +523,9 @@
           </div>
         </div>
 
-        <!-- PRZ-4: godziny otwarcia tymczasowo ukryte. Aby przywrócić: usuń tę linię oraz zamykającą linię z końcem komentarza pod blokiem.
+        <!-- settings:opening-hours:start -->
         <div>
-          <h4 class="font-semibold text-white text-2xl font-sansita">Opening hours<h4>
+          <h4 class="font-semibold text-white text-2xl font-sansita">Opening hours</h4>
               <div class="mt-3 grid space-y-3 text-white/70">
                 <div class="flex w-full justify-between gap-3">
                   <p>Monday - Wednesday</p>
@@ -541,7 +541,7 @@
                 </div>
               </div>
         </div>
-        -->
+        <!-- settings:opening-hours:end -->
 
         <div>
           <h4 class="font-semibold text-white text-2xl font-sansita">Social Media</h4>

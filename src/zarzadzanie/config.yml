@@ -1,0 +1,169 @@
+# Panel Sveltia CMS (https://sveltiacms.app/docs) — konfiguracja dla parmezzan.pl.
+# Ścieżki plików są względem katalogu głównego repozytorium.
+
+backend:
+  name: github
+  repo: 4sys/parmezzan-www
+  branch: master
+  # Logowanie przez Azure Functions tej samej aplikacji SWA (api/src/oauth.js).
+  # Zawsze produkcja: aplikacja OAuth GitHuba ma jeden adres callback.
+  base_url: https://parmezzan.pl
+  auth_endpoint: api/auth
+  auth_scope: repo
+  commit_messages:
+    create: 'CMS: utworzono {{collection}} „{{slug}}”'
+    update: 'CMS: zmieniono {{collection}} „{{slug}}”'
+    delete: 'CMS: usunięto {{collection}} „{{slug}}”'
+    uploadMedia: 'CMS: dodano plik „{{path}}”'
+    deleteMedia: 'CMS: usunięto plik „{{path}}”'
+
+# Zmiany trafiają na gałąź cms/... i do pull requesta do master (podgląd SWA);
+# „Publikuj” scala pull request.
+publish_mode: editorial_workflow
+
+site_url: https://parmezzan.pl
+display_url: https://parmezzan.pl
+
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 10485760
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2560
+          height: 2560
+
+collections:
+  - name: settings
+    label: Ustawienia strony / Impostazioni del sito
+    files:
+      - name: site
+        label: Ustawienia strony / Impostazioni del sito
+        file: content/settings.json
+        format: json
+        fields:
+          - name: siteEnabled
+            label: Strona włączona / Sito attivo
+            widget: boolean
+            default: true
+            hint: Wyłączenie pokazuje na wszystkich adresach komunikat o pracach technicznych (panel /zarzadzanie działa dalej). / Se disattivato, tutti gli indirizzi mostrano l'avviso di manutenzione (il pannello /zarzadzanie continua a funzionare).
+          - name: maintenanceMessage
+            label: Komunikat o pracach technicznych / Avviso di manutenzione
+            widget: object
+            collapsed: true
+            fields:
+              - { name: pl, label: Polski / Polacco, widget: text, pattern: ['^(?!\s*$)[\s\S]{1,500}$', 'Od 1 do 500 znaków, nie same spacje / Da 1 a 500 caratteri, non solo spazi'] }
+              - { name: it, label: Włoski / Italiano, widget: text, pattern: ['^(?!\s*$)[\s\S]{1,500}$', 'Od 1 do 500 znaków, nie same spacje / Da 1 a 500 caratteri, non solo spazi'] }
+              - { name: en, label: Angielski / Inglese, widget: text, pattern: ['^(?!\s*$)[\s\S]{1,500}$', 'Od 1 do 500 znaków, nie same spacje / Da 1 a 500 caratteri, non solo spazi'] }
+          - name: menuMode
+            label: Menu restauracji / Menu del ristorante
+            widget: select
+            default: hidden
+            options:
+              - { label: Nie pokazuj / Non mostrare, value: hidden }
+              - { label: Menu strony internetowej / Menu del sito web, value: website }
+              - { label: Menu jako PDF / Menu in PDF, value: pdf }
+            hint: „Menu jako PDF” wymaga wgrania pliku poniżej — bez pliku strona pokaże menu internetowe. / „Menu in PDF” richiede il caricamento del file qui sotto — senza file il sito mostrerà il menu web.
+          - name: menuPdf
+            label: Plik PDF z menu / File PDF del menu
+            widget: file
+            required: false
+            accept: application/pdf,.pdf
+            media_folder: /src/assets/menu
+            public_folder: /assets/menu
+            media_libraries:
+              default:
+                config:
+                  folders: [field]
+                  max_file_size: 10485760
+                  slugify_filename: true
+            hint: Jeden plik dla wszystkich języków, maks. 10 MB. / Un solo file per tutte le lingue, max 10 MB.
+          - name: showOpeningHours
+            label: Pokazuj godziny otwarcia / Mostra gli orari di apertura
+            widget: boolean
+            default: false
+          - name: openingHours
+            label: Godziny otwarcia / Orari di apertura
+            label_singular: Wiersz / Riga
+            widget: list
+            min: 4
+            max: 4
+            allow_add: false
+            allow_remove: false
+            allow_duplicate: false
+            summary: '{{fields.days.pl}} {{fields.from}}–{{fields.to}}'
+            hint: Cztery wiersze; na stronie pokazują się tylko wypełnione (dni po polsku oraz godziny od i do). Pusty wiersz jest pomijany. / Quattro righe; sul sito compaiono solo quelle compilate (giorni in polacco e orari da/a). Una riga vuota viene ignorata.
+            fields:
+              - name: days
+                label: Dni / Giorni
+                widget: object
+                fields:
+                  - { name: pl, label: Polski / Polacco, widget: string, required: false, hint: 'np. / es. Poniedziałek - Środa', pattern: ['^.{0,60}$', 'Maks. 60 znaków / Max 60 caratteri'] }
+                  - { name: it, label: Włoski / Italiano, widget: string, required: false, hint: 'np. / es. Lunedì - Mercoledì', pattern: ['^.{0,60}$', 'Maks. 60 znaków / Max 60 caratteri'] }
+                  - { name: en, label: Angielski / Inglese, widget: string, required: false, hint: 'np. / es. Monday - Wednesday', pattern: ['^.{0,60}$', 'Maks. 60 znaków / Max 60 caratteri'] }
+              - { name: closed, label: Zamknięte / Chiuso, widget: boolean, default: false, hint: 'Zaznacz, jeśli restauracja jest w te dni zamknięta — zamiast godzin pokaże się „Zamknięte” (godziny od/do są wtedy pomijane). / Seleziona se il ristorante è chiuso in questi giorni — al posto degli orari comparirà „Chiuso” (gli orari da/a vengono ignorati).' }
+              - { name: from, label: Od / Dalle, widget: string, required: false, hint: 'GG:MM, np. / es. 11:00', pattern: ['^$|^([01]\d|2[0-3]):[0-5]\d$', 'Format GG:MM, np. 09:00 / Formato HH:MM, es. 09:00'] }
+              - { name: to, label: Do / Alle, widget: string, required: false, hint: 'GG:MM, np. / es. 19:00', pattern: ['^$|^([01]\d|2[0-3]):[0-5]\d$', 'Format GG:MM, np. 21:30 / Formato HH:MM, es. 21:30'] }
+
+  - name: gallery
+    label: Galeria / Galleria
+    files:
+      - name: gallery
+        label: Galeria zdjęć / Galleria fotografica
+        file: scripts/images/gallery.json
+        format: json
+        fields:
+          - name: items
+            label: Zdjęcia / Foto
+            label_singular: Zdjęcie / Foto
+            widget: list
+            min: 1
+            # Duplikat skopiowałby ukryte pole name (identyfikator musi być unikalny).
+            allow_duplicate: false
+            summary: '{{fields.alt.pl}}'
+            thumbnail: image
+            fields:
+              - name: image
+                label: Zdjęcie / Foto
+                widget: image
+                # Bez SVG — build przyjmuje tylko webp/jpg/png (HEIC z telefonu jest konwertowany do WebP).
+                accept: image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif
+                media_folder: /src/assets/uploads/gallery
+                public_folder: /assets/uploads/gallery
+                # Tylko folder pola (bez „Global Assets”), żeby zdjęcia nie trafiały do src/assets/uploads.
+                media_libraries:
+                  default:
+                    config:
+                      folders: [field]
+                      max_file_size: 10485760
+                      slugify_filename: true
+                      transformations:
+                        raster_image:
+                          format: webp
+                          quality: 85
+                          width: 2560
+                          height: 2560
+                hint: Zdjęcie zostanie zmniejszone i zapisane jako WebP. / La foto verrà ridimensionata e salvata in formato WebP.
+              - name: alt
+                label: Opis zdjęcia / Descrizione della foto
+                widget: object
+                fields:
+                  - { name: pl, label: Polski / Polacco, widget: string, pattern: ['^(?!\s*$).{1,300}$', 'Od 1 do 300 znaków, nie same spacje / Da 1 a 300 caratteri, non solo spazi'] }
+                  - { name: it, label: Włoski / Italiano, widget: string, pattern: ['^(?!\s*$).{1,300}$', 'Od 1 do 300 znaków, nie same spacje / Da 1 a 300 caratteri, non solo spazi'] }
+                  - { name: en, label: Angielski / Inglese, widget: string, pattern: ['^(?!\s*$).{1,300}$', 'Od 1 do 300 znaków, nie same spacje / Da 1 a 300 caratteri, non solo spazi'] }
+              - name: mobilePosition
+                label: Kadr na telefonie / Inquadratura su smartphone
+                widget: select
+                default: center
+                options:
+                  - { label: Lewa strona / Lato sinistro, value: left }
+                  - { label: Środek / Centro, value: center }
+                  - { label: Prawa strona / Lato destro, value: right }
+              # Nazwa plików wynikowych (gallery-01…); nowe zdjęcia dostają nazwę z pliku (u-…).
+              - { name: name, label: Identyfikator / Identificativo, widget: hidden }

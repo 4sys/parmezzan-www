@@ -3,13 +3,14 @@
 // Użycie: node scripts/images/render-gallery.js [--check]  (--check: nic nie zapisuje, kończy się kodem 1, gdy HTML jest nieaktualny)
 const fs = require("fs");
 const path = require("path");
-const { ROOT, IMAGES_DIR, VARIANTS, loadGallery } = require("./lib");
+const { ROOT, VARIANTS, loadGallery } = require("./lib");
 
-const PAGES = [
-  { lang: "pl", file: path.join(ROOT, "src", "index.html"), prefix: "" },
-  { lang: "en", file: path.join(ROOT, "src", "en", "index.html"), prefix: "../" },
-  { lang: "it", file: path.join(ROOT, "src", "it", "index.html"), prefix: "../" },
+const pagesFor = (root) => [
+  { lang: "pl", file: path.join(root, "index.html"), prefix: "" },
+  { lang: "en", file: path.join(root, "en", "index.html"), prefix: "../" },
+  { lang: "it", file: path.join(root, "it", "index.html"), prefix: "../" },
 ];
+const DEFAULT_ROOT = path.join(ROOT, "src");
 const START = "<!-- gallery:start (generowane: npm run images — nie edytuj ręcznie, zmieniaj scripts/images/gallery.json) -->";
 const END = "<!-- gallery:end -->";
 // Uwaga: komentarz startowy nie może zawierać znaku '>' (patrz [^>]* poniżej).
@@ -42,34 +43,40 @@ function renderSlides(items, { lang, prefix }) {
   return `  ${START}\n${slides.join("")}  ${END}`;
 }
 
-function run(argv) {
-  const check = argv.includes("--check");
+function renderGallery({ root = DEFAULT_ROOT, check = false } = {}) {
   const items = loadGallery();
+  const imagesDir = path.join(root, "assets", "images");
   for (const item of items) {
     for (const variant of Object.keys(VARIANTS)) {
-      const file = path.join(IMAGES_DIR, variant, `${item.name}.webp`);
+      const file = path.join(imagesDir, variant, `${item.name}.webp`);
       if (!fs.existsSync(file)) throw new Error(`Brak pliku ${path.relative(ROOT, file)} — uruchom najpierw konwersję (npm run images)`);
     }
   }
-  let stale = 0;
-  for (const page of PAGES) {
+  const changed = [];
+  for (const page of pagesFor(root)) {
     const html = fs.readFileSync(page.file, "utf8");
     const markerCount = (html.match(/<!-- gallery:start/g) || []).length;
     if (markerCount !== 1 || !MARKERS.test(html)) throw new Error(`${path.relative(ROOT, page.file)}: wymagana dokładnie jedna para znaczników gallery:start/gallery:end`);
     const eol = html.includes("\r\n") ? "\r\n" : "\n"; // zachowaj zakończenia linii pliku (Windows/autocrlf)
     const next = html.replace(MARKERS, () => renderSlides(items, page).replace(/\n/g, eol));
     if (next !== html) {
-      stale++;
+      changed.push(page.file);
       if (!check) fs.writeFileSync(page.file, next);
       console.log(`${check ? "nieaktualny" : "zaktualizowano"}: ${path.relative(ROOT, page.file)}`);
     } else {
       console.log(`bez zmian: ${path.relative(ROOT, page.file)}`);
     }
   }
-  if (check && stale) process.exit(1);
+  return { changed };
 }
 
-module.exports = { run };
+function run(argv) {
+  const check = argv.includes("--check");
+  const { changed } = renderGallery({ check });
+  if (check && changed.length) process.exit(1);
+}
+
+module.exports = { run, renderGallery };
 
 if (require.main === module) {
   try {

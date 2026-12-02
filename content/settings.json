@@ -1,0 +1,53 @@
+{
+  "siteEnabled": true,
+  "maintenanceMessage": {
+    "pl": "Strona jest tymczasowo niedostępna z powodu prac technicznych. Zapraszamy ponownie wkrótce.",
+    "it": "Il sito è temporaneamente non disponibile per lavori di manutenzione. Torna a trovarci presto.",
+    "en": "The website is temporarily unavailable due to maintenance. Please come back soon."
+  },
+  "menuMode": "hidden",
+  "menuPdf": "",
+  "showOpeningHours": false,
+  "openingHours": [
+    {
+      "days": {
+        "pl": "Poniedziałek - Środa",
+        "it": "Lunedì - Mercoledì",
+        "en": "Monday - Wednesday"
+      },
+      "closed": false,
+      "from": "11:00",
+      "to": "19:00"
+    },
+    {
+      "days": {
+        "pl": "Czwartek - Sobota",
+        "it": "Giovedì - Sabato",
+        "en": "Thursday - Saturday"
+      },
+      "closed": false,
+      "from": "11:00",
+      "to": "22:00"
+    },
+    {
+      "days": {
+        "pl": "Niedziela",
+        "it": "Domenica",
+        "en": "Sunday"
+      },
+      "closed": false,
+      "from": "12:00",
+      "to": "21:30"
+    },
+    {
+      "days": {
+        "pl": "",
+        "it": "",
+        "en": ""
+      },
+      "closed": false,
+      "from": "",
+      "to": ""
+    }
+  ]
+}
