@@ -25,14 +25,14 @@ npm ci
 npm run build    # build do dist/ (--skip-images pomija konwersję zdjęć: node scripts/build/index.js --skip-images)
 npm run serve    # http://localhost:8080 (PORT zmienia port)
 npm test
-npm run images   # konwersja oryginałów galerii (PRZ-5, oryginały poza repo), zob. scripts/README.md
+npm run images   # warianty zdjęć galerii + HTML galerii w src/ (zob. scripts/README.md)
 ```
 
 `npm run serve` to zwykły serwer statyczny `dist/`. Nie emuluje reguł `staticwebapp.config.json`, więc przekierowań ani trybu wyłączenia strony lokalnie nie widać. Sprawdź je w `dist/staticwebapp.config.json` albo na podglądzie PR.
 
 ## Ustawienia i build
 
-`npm run build` czyta `content/settings.json`, kopiuje `src/` do `dist/`, generuje strony menu, galerię, warianty zdjęć z panelu, `staticwebapp.config.json` i `sitemap.xml`.
+`npm run build` czyta `content/settings.json`, kopiuje `src/` do `dist/`, generuje strony menu, galerię, warianty zdjęć galerii (z `src/assets/uploads/`), `staticwebapp.config.json` i `sitemap.xml`.
 
 | Ustawienie | Wartości (domyślnie) | Skutek |
 |---|---|---|

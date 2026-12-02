@@ -24,8 +24,6 @@ Otwórz „Galeria", potem „Galeria zdjęć".
 
 **Usunięcie**: usuń pozycję z listy. Na liście musi zostać co najmniej jedno zdjęcie.
 
-Pierwsze 5 zdjęć nie pokazuje podglądu w panelu. To normalne.
-
 ## Ustawienia strony
 
 Otwórz „Ustawienia strony".

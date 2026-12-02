@@ -73,3 +73,15 @@ test("image w folderze pola i w globalnym folderze mediów", () => {
   assert.strictEqual(validateGallery([up("b.webp")])[0].name, "u-b");
   assert.throws(() => validateGallery([{ image: "/assets/uploads/a.webp", alt }, up("a.webp")]), /a/);
 });
+
+test("gallery.json w repo: wszystkie pozycje mają image, a pliki źródłowe istnieją", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const { loadGallery, ROOT } = require("./lib");
+  const items = loadGallery();
+  assert.ok(items.length >= 1);
+  for (const item of items) {
+    assert.strictEqual(item.kind, "upload", `${item.name}: oczekiwano pola image`);
+    assert.ok(fs.existsSync(path.join(ROOT, "src", item.image)), `brak pliku ${item.image}`);
+  }
+});

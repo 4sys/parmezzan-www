@@ -2,7 +2,9 @@ node_modules
 dist/
 src/assets/resources
 scripts/image-convert.ps1
-# Warianty zdjęć wgranych przez panel CMS (generuje npm run build / CI)
-src/assets/images/*/u-*.webp
+# Warianty zdjęć galerii sm/lg/xl (generuje npm run build / CI ze zdjęć w src/assets/uploads)
+src/assets/images/sm/
+src/assets/images/lg/
+src/assets/images/xl/
 .DS_Store
 scripts/images/.uploads-cache.json

@@ -12,25 +12,15 @@ Wyniku nie trzeba commitować: `dist/` jest w `.gitignore`, a wdrożenie buduje 
 
 ## Zdjęcia galerii (sekcja ze slajdami pod filmem)
 
-Lista zdjęć jest w `scripts/images/gallery.json` (nazwa pliku wynikowego, plik źródłowy, opisy `alt` PL/IT/EN, opcjonalnie `mobilePosition`: `left`/`center`/`right`). Z niej generowane są pliki WebP i HTML galerii w `src/index.html`, `src/en/index.html` i `src/it/index.html` (między znacznikami `<!-- gallery:start -->` i `<!-- gallery:end -->` — nie edytuj ich ręcznie).
+Lista zdjęć jest w `scripts/images/gallery.json` i edytuje ją panel CMS (kolekcja „Galeria”). Każda pozycja ma `image` (plik w repo, np. `/assets/uploads/gallery/dsc00523.webp`), opisy `alt` PL/IT/EN, `mobilePosition` (`left`/`center`/`right`) i opcjonalnie `name` (nazwa plików wynikowych; pierwsze zdjęcia mają `gallery-01`…`gallery-05`, nowe z panelu dostają nazwę z pliku, np. `u-pizza`). Kolejność slajdów = kolejność na liście; ostatni slajd ma na dole falę dekoracyjną.
 
-Wymagany Node >= 20.9 (macOS/Windows/Linux) i `npm install` (biblioteka `sharp`). Oryginały (JPG) trzymamy poza repozytorium; katalog wskaż parametrem `--src`, zmienną `IMAGES_SRC` albo skopiuj je do `src/assets/resources/gallery` (ten katalog jest w `.gitignore`):
+Zdjęcia źródłowe (WebP, maks. 2048–2560 px, bez metadanych) leżą w repozytorium w `src/assets/uploads/gallery/` (build akceptuje też globalny folder panelu `src/assets/uploads/`). `npm run build` (oraz CI) robi z nich warianty WebP jakości 78, bez powiększania: `src/assets/images/sm/` (1280 px), `lg/` (1600 px), `xl/` (2048 px) jako `<name>.webp`. Warianty nie są commitowane (`.gitignore`), lokalnie konwersję pomija pamięć podręczna `scripts/images/.uploads-cache.json` (skrót SHA-256 źródła + ustawienia). Pliki wariantów, których nie ma już na liście, są usuwane.
 
-```bash
-npm run images -- --src "/ścieżka/do/zdjęć"
-```
+`npm run images` robi to samo i dodatkowo odświeża HTML galerii w `src/index.html`, `src/en/index.html`, `src/it/index.html` (między `<!-- gallery:start -->` i `<!-- gallery:end -->`); build renderuje galerię do `dist/` niezależnie od tego. `--force` wymusza ponowną konwersję. Wymagany Node >= 20.9 i `npm ci` (biblioteka `sharp`).
 
-Co robi skrypt:
+Ręczne dodanie zdjęcia (bez panelu): wrzuć plik do `src/assets/uploads/gallery/`, dopisz pozycję z `image` i `alt` w `gallery.json`, uruchom `npm run build`.
 
-- stosuje obrót wg EXIF, konwertuje do sRGB i usuwa wszystkie metadane (EXIF, w tym GPS, XMP, IPTC, profil ICC),
-- zapisuje trzy warianty WebP (jakość 78, bez powiększania): `src/assets/images/sm/` (1280 px), `lg/` (1600 px), `xl/` (2048 px) jako `<name>.webp`,
-- jest idempotentny: przetwarza tylko nowe/zmienione źródła (skrót SHA-256 + ustawienia w `scripts/images/gallery.lock.json`, który commitujemy); przy braku źródła, a aktualnych plikach wynikowych, pomija zdjęcie; `--force` wymusza ponowną konwersję,
-- usuwa z `sm/lg/xl` pliki `gallery-*.webp`, których nie ma już w `gallery.json`,
-- odświeża HTML galerii (osobno: `npm run images:html`; `node scripts/images/render-gallery.js --check` tylko sprawdza, czy HTML jest aktualny).
-
-Dodanie/podmiana zdjęcia: dopisz pozycję w `gallery.json` (unikalna `name`, np. `gallery-06`, trzy opisy `alt`), wrzuć plik do katalogu źródłowego i uruchom `npm run images`. Kolejność slajdów = kolejność w pliku; ostatni slajd ma na dole falę dekoracyjną.
-
-Zdjęcia z panelu CMS (pole `image`, np. `/assets/uploads/gallery/Pizza.webp`): pliki trafiają do `src/assets/uploads/gallery` (już WebP); build akceptuje też globalny folder panelu `src/assets/uploads` (`/assets/uploads/<plik>`). Pozycja może mieć `image` albo `source` (gdy są oba, wygrywa `image`); bez `name` nazwa jest wyprowadzana z nazwy pliku (`u-pizza`). Warianty `u-*.webp` w `src/assets/images/` generuje CI / `npm run build` (nie są commitowane, nie trafiają do `gallery.lock.json`).
+Zgodność wstecz: kod nadal obsługuje pozycje z `source` (oryginał poza repo, `--src` / `IMAGES_SRC`, lock w `scripts/images/gallery.lock.json`), ale dane galerii używają już wyłącznie `image`.
 
 Uwagi:
 
