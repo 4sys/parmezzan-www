@@ -75,8 +75,8 @@ Kolejność ma znaczenie (zmienne środowiskowe muszą istnieć, zanim ktokolwie
 
 - [ ] GitHub, organizacja 4sys, Settings, Developer settings, OAuth Apps, New OAuth App („Parmezzan – panel zarządzania"). Homepage: `https://parmezzan.pl`, callback: `https://parmezzan.pl/api/callback`. Wygeneruj Client secret. Zostaw włączone „Expire user access tokens" (tokeny ważne ok. 8 h, patrz wyżej).
 - [ ] Azure Portal, Static Web App, Settings, Environment variables (Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `OAUTH_BASE_URL` (`https://parmezzan.pl`), Apply.
-- [ ] Klient: konto GitHub i zaproszenie do `4sys/parmezzan-www` z rolą Write.
-- [ ] Ruleset „Force pull requests" na `master` wymaga 1 zatwierdzenia, a klient nie zatwierdzi własnego PR, więc „Opublikuj" z jego konta zostanie odrzucone. Dodaj klienta do zespołu organizacji (np. `parmezzan-www-team`) i wpisz ten zespół na Bypass list rulesetu w trybie „For pull requests only" (scalanie PR bez zatwierdzeń, bez bezpośredniego pushu). Alternatywa: ktoś z zespołu zatwierdza PR klienta przed publikacją.
+- [ ] Klient: konto GitHub z włączonym 2FA (organizacja 4sys go wymaga) i zaproszenie do `4sys/parmezzan-www` jako zewnętrzny współpracownik (Settings, Collaborators and teams) z rolą Write. Repo jest publiczne, więc zewnętrzny współpracownik nie zajmuje płatnego miejsca w planie Team organizacji (dodanie klienta jako członka organizacji, np. do zespołu `parmezzan-www-team`, wymagałoby dokupienia miejsca).
+- [ ] Ruleset „Force pull requests" na `master` wymaga 1 zatwierdzenia, a klient nie zatwierdzi własnego PR, więc „Opublikuj" z jego konta zostanie odrzucone. Dodaj konto klienta na Bypass list rulesetu (Add bypass, zakładka Users) w trybie „For pull requests only" (scalanie PR bez zatwierdzeń, bez bezpośredniego pushu). Obecnie: `ftozziparmezzan`. Alternatywa: ktoś z zespołu zatwierdza PR klienta przed publikacją.
 - [ ] Po merge: wejdź na `/zarzadzanie`, zaloguj się, zrób testową zmianę (PR z podglądem) i opublikuj.
 
 ## Aktualizacja Sveltii
