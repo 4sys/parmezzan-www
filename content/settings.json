@@ -5,8 +5,8 @@
     "it": "Il sito è temporaneamente non disponibile per lavori di manutenzione. Torna a trovarci presto.",
     "en": "The website is temporarily unavailable due to maintenance. Please come back soon."
   },
-  "menuMode": "hidden",
-  "menuPdf": "",
+  "menuMode": "pdf",
+  "menuPdf": "/assets/menu/parmezzan-menu.pdf",
   "showOpeningHours": true,
   "openingHours": [
     {
